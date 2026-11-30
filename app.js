@@ -80,4 +80,7 @@ window.addEventListener("online", () => { on = true; upd(); });
 window.addEventListener("offline", () => { on = false; upd(); });
 setTimeout(upd, 200); setInterval(() => { if (on) upd(); }, 2000);
 
-function sendReply(){const el=document.getElementById("replyInput");const v=el.value.trim();if(tmr){fetch("/send?txt="+encodeURIComponent(v));el.value="";}}
+function sendReply(){const el=document.getElementById("replyInput");const v=el.value.trim();if(tmr){fetch("/send?txt="+encodeURIComponent(v));el.value="";}}git add .
+git commit -m "Perbaiki layout widget admin dan wifi"
+git push origin main
+
