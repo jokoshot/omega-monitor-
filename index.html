@@ -369,4 +369,307 @@
   updateTelemetry();
   setInterval(updateTelemetry, 1800);
 })();
+</script><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin & WiFi Monitor Widget</title>
+<style>
+  :root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --green-neon: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.45);
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  .widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 720px;
+    padding: 20px;
+  }
+
+  .widget-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .widget-card:hover {
+    transform: translateY(-3px);
+    border-color: #475569;
+  }
+
+  .widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .widget-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Indikator Lampu Hijau Menyala */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #34d399;
+  }
+
+  .green-led {
+    width: 10px;
+    height: 10px;
+    background-color: var(--green-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green-neon), 0 0 16px var(--green-neon);
+    animation: pulse-green 1.8s infinite ease-in-out;
+  }
+
+  @keyframes pulse-green {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 6px var(--green-neon), 0 0 14px var(--green-glow);
+    }
+    50% {
+      transform: scale(1.2);
+      box-shadow: 0 0 12px var(--green-neon), 0 0 24px var(--green-neon);
+    }
+  }
+
+  /* Konten Admin Monitor */
+  .admin-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  .admin-details h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .admin-details p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .stat-item span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .stat-item strong {
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+
+  /* Konten WiFi Canggih */
+  .wifi-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .ssid-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .ip-address {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: monospace;
+  }
+
+  /* Bar Sinyal WiFi Animasi */
+  .signal-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 26px;
+  }
+
+  .bar {
+    width: 5px;
+    background-color: var(--green-neon);
+    border-radius: 3px;
+    box-shadow: 0 0 8px var(--green-glow);
+  }
+
+  .bar:nth-child(1) { height: 8px; }
+  .bar:nth-child(2) { height: 14px; }
+  .bar:nth-child(3) { height: 20px; }
+  .bar:nth-child(4) { height: 26px; }
+
+  .speed-metrics {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+
+  .speed-box span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="widget-grid">
+  <!-- Widget 1: Monitor Admin -->
+  <div class="widget-card">
+    <div class="widget-header">
+      <span class="widget-title">Admin Monitor</span>
+      <div class="status-badge">
+        <span class="green-led"></span>
+        <span>ONLINE</span>
+      </div>
+    </div>
+
+    <div class="admin-info">
+      <div class="avatar">AD</div>
+      <div class="admin-details">
+        <h3>Super Admin</h3>
+        <p>Server Utama • Uptime 99.98%</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span>CPU Load</span>
+        <strong id="cpu-val">24%</strong>
+      </div>
+      <div class="stat-item">
+        <span>RAM</span>
+        <strong>4.2 / 16 GB</strong>
+      </div>
+      <div class="stat-item">
+        <span>Sesi Aktif</span>
+        <strong>12 User</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget 2: WiFi Canggih -->
+  <div class="widget-card">
+    <div class="widget-header">
+      <span class="widget-title">WiFi Gateway 6E</span>
+      <div class="status-badge">
+        <span class="green-led"></span>
+        <span>TERHUBUNG</span>
+      </div>
+    </div>
+
+    <div class="wifi-main">
+      <div>
+        <h3 class="ssid-name">OFFICE-NET_5GHz</h3>
+        <div class="ip-address">IP: 192.168.1.1 • Ping: <span id="ping-val">8</span> ms</div>
+      </div>
+      <div class="signal-bars" title="Sinyal Sangat Kuat (-42 dBm)">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="speed-metrics">
+      <div class="speed-box">
+        <span>↓ Download</span>
+        <strong id="dl-speed">485.2 Mbps</strong>
+      </div>
+      <div class="speed-box">
+        <span>↑ Upload</span>
+        <strong id="ul-speed">210.8 Mbps</strong>
+      </div>
+      <div class="speed-box">
+        <span>Perangkat</span>
+        <strong>18 Aktif</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simulasi pembaruan data real-time agar terasa hidup
+  setInterval(() => {
+    const cpu = Math.floor(Math.random() * (32 - 18 + 1)) + 18;
+    const ping = Math.floor(Math.random() * (14 - 6 + 1)) + 6;
+    const dl = (Math.random() * (510 - 460) + 460).toFixed(1);
+    const ul = (Math.random() * (230 - 195) + 195).toFixed(1);
+
+    document.getElementById('cpu-val').textContent = cpu + '%';
+    document.getElementById('ping-val').textContent = ping;
+    document.getElementById('dl-speed').textContent = dl + ' Mbps';
+    document.getElementById('ul-speed').textContent = ul + ' Mbps';
+  }, 2500);
 </script>
+
+</body>
+</html>
+
