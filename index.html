@@ -340,4 +340,33 @@
     </div>
   </div>
 <script src="/app.js"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js");}</script>
-</body></html>
+</body></html><script>
+(function(){
+  const spec = document.getElementById("spec");
+  if(spec && spec.children.length === 0){
+    for(let i=0;i<16;i++){
+      const bar = document.createElement("div");
+      bar.style.cssText = "width:3px;height:14px;background:#00f0ff;border-radius:2px;transition:height 0.25s;";
+      spec.appendChild(bar);
+    }
+  }
+  function updateTelemetry(){
+    const on = navigator.onLine;
+    const vals = on ? new Array(95, 86, 98, 99) : new Array(0, 0, 0, 0);
+    vals.forEach((base, idx) => {
+      const val = on ? Math.min(100, base + Math.floor(Math.random()*4) - 1) : 0;
+      const vEl = document.getElementById("v"+(idx+1));
+      const bEl = document.getElementById("b"+(idx+1));
+      if(vEl) vEl.textContent = val + "%";
+      if(bEl) bEl.style.width = val + "%";
+    });
+    if(spec){
+      Array.from(spec.children).forEach(b => {
+        b.style.height = (on ? (4 + Math.floor(Math.random()*18)) : 3) + "px";
+      });
+    }
+  }
+  updateTelemetry();
+  setInterval(updateTelemetry, 1800);
+})();
+</script>
