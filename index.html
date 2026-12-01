@@ -3,362 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omega Monitor - Satellite & Orbit Tracker</title>
-
+  <title>JOKOSHOT SIBER MONITORING — VERSI 20 TERTINGGI</title>
+  <!-- Three.js untuk Rendering 3D 360 Derajat -->
+  <script src="https://cloudflare.com"></script>
   <style>
+    :root {
+      --bg-dark: #030914;
+      --panel-bg: rgba(6, 20, 40, 0.85);
+      --border-glow: #00f3ff;
+      --accent-cyan: #00f3ff;
+      --accent-green: #00ff88;
+      --accent-red: #ff2a55;
+      --accent-amber: #ffaa00;
+      --text-main: #e0f7fa;
+      --text-dim: #7aa2b8;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Segoe UI', 'Consolas', monospace;
     }
 
     body {
-      background-color: #0b0e11;
-      color: #ffffff;
-      padding: 16px;
-      max-width: 480px;
-      margin: 0 auto;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 50%, #091d36 0%, #02060d 100%),
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
     }
 
-    .search-box {
+    /* HEADER UTAMA */
+    header {
       display: flex;
-      align-items: center;
-      background-color: #1c2128;
-      border-radius: 999px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      border: 1px solid #2d333b;
-    }
-
-    .search-box span {
-      margin-right: 10px;
-      opacity: 0.7;
-    }
-
-    .search-box input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      width: 100%;
-      font-size: 14px;
-    }
-
-    .tracker-card {
-      position: relative;
-      border: 2px solid #22c55e;
-      border-radius: 24px;
-      overflow: hidden;
-      background-color: #0b131e;
-      height: 410px;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      margin-bottom: 22px;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
-    }
-
-    #map-wrapper {
-      position: absolute;
+      align-items: center;
+      padding: 12px 24px;
+      background: rgba(2, 10, 24, 0.95);
+      border-bottom: 2px solid var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      background: radial-gradient(circle at 50% 45%, #13273a 0%, #090f17 100%);
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    #world-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .land {
-      fill: #1e3a52;
-      stroke: #38bdf8;
-      stroke-width: 0.7;
-      stroke-linejoin: round;
-    }
-
-    .country-label {
-      fill: #7dd3fc;
-      font-size: 5px;
-      font-weight: 600;
-      opacity: 0.75;
-      pointer-events: none;
-    }
-
-    .grid-line {
-      stroke: #22c55e;
-      stroke-width: 0.3;
-      stroke-opacity: 0.22;
-      stroke-dasharray: 2, 2;
-    }
-
-    .top-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 16px;
-      pointer-events: none;
-    }
-
-    .telemetry-badge {
-      background: rgba(13, 17, 23, 0.85);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .fullscreen-btn {
-      pointer-events: auto;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(28, 33, 40, 0.9);
-      border: 1px solid #30363d;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    .bottom-overlay {
-      position: relative;
-      z-index: 2;
-      padding: 18px 16px 16px;
-      background: linear-gradient(to top, rgba(11, 14, 17, 0.95) 55%, rgba(11, 14, 17, 0.25) 85%, transparent);
-    }
-
-    .status-header {
+    .brand-title {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
     }
 
-    .sat-avatar {
-      width: 44px;
-      height: 44px;
+    .pulse-dot {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: rgba(34, 197, 94, 0.15);
-      border: 2px solid #22c55e;
+      background: var(--accent-green);
+      box-shadow: 0 0 12px var(--accent-green);
+      animation: pulse 1.5s infinite;
+    }
+
+    .pulse-dot.offline {
+      background: var(--accent-red);
+      box-shadow: 0 0 12px var(--accent-red);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+    }
+
+    .version-badge {
+      background: linear-gradient(90deg, #00f3ff, #0066ff);
+      color: #000;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .status-bar {
       display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
       align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
     }
 
-    .status-title {
-      font-size: 18px;
-      font-weight: 700;
+    .status-pill {
+      padding: 4px 10px;
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      border-radius: 4px;
+      background: rgba(0, 243, 255, 0.08);
     }
 
-    .status-sub {
-      font-size: 13px;
-      color: #22c55e;
-      margin-top: 2px;
-    }
-
-    .controls-row {
+    /* NAVIGASI MODE RADAR */
+    .nav-tabs {
       display: flex;
+      justify-content: center;
       gap: 10px;
+      padding: 12px;
+      background: rgba(4, 15, 30, 0.9);
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      flex-wrap: wrap;
     }
 
-    .btn-primary {
-      flex: 1;
-      background-color: #252a32;
-      color: #ffffff;
-      border: 1px solid #373e47;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 600;
+    .tab-btn {
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 8px 18px;
       cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      transition: all 0.25s;
     }
 
-    .btn-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: #252a32;
-      color: #ffffff;
-      border: 1px solid #373e47;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 16px;
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent-cyan);
+      color: #020813;
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
     }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .section-header h2 {
-      font-size: 15px;
-      font-weight: 600;
-      color: #e6edf3;
-    }
-
-    .section-header span {
-      font-size: 13px;
-      color: #8b949e;
-      cursor: pointer;
-    }
-
-    .sectors-grid {
+    /* GRID UTAMA */
+    .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
+      grid-template-columns: 340px 1fr 360px;
+      gap: 16px;
+      padding: 16px;
+      min-height: calc(100vh - 120px);
     }
 
-    .sector-card {
-      background-color: #161b22;
-      border: 1px solid #2d333b;
-      border-radius: 16px;
-      padding: 14px 12px;
-      cursor: pointer;
+    @media (max-width: 1200px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .sector-card:active {
-      border-color: #22c55e;
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .sector-flag {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .sector-name {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .sector-desc {
-      font-size: 11px;
-      color: #8b949e;
-    }
-
-    .telemetry-footer {
-      background-color: #161b22;
-      border: 1px solid #2d333b;
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: #8b949e;
+    .panel-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+      padding-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--accent-cyan);
+      letter-spacing: 1px;
     }
 
-    .telemetry-footer strong {
-      color: #ffffff;
+    /* CANVAS 3D TENGAH */
+    .radar-viewport {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid var(--accent-cyan);
+      border-radius: 8px;
+      overflow: hidden;
+      background: radial-gradient(circle, #071d36 0%, #020710 100%);
     }
+
+    #three-container {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      cursor: grab;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      pointer-events: none;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+    }
+
+    .hud-top-left { top: 10px; left: 10px; }
+    .hud-top-right { top: 10px; right: 10px; text-align: right; }
+    .hud-bottom-left { bottom: 10px; left: 10px; }
+    .hud-controls {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .mini-btn {
+      background: rgba(2, 14, 30, 0.85);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .mini-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+    }
+
+    /* DAFTAR GEMPA & TSUNAMI */
+    .feed-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .quake-card {
+      background: rgba(0, 20, 40, 0.7);
+      border-left: 4px solid var(--accent-amber);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .quake-card.high {
+      border-left-color: var(--accent-red);
+      background: rgba(60, 10, 20, 0.5);
+    }
+
+    .quake-card.indo {
+      border-left-color: var(--accent-cyan);
+    }
+
+    .mag-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: bold;
+      background: var(--accent-amber);
+      color: #000;
+      margin-right: 6px;
+    }
+
+    .quake-card.high .mag-badge {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    /* METRIK JARINGAN & SPEKTRUM */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: rgba(0, 25, 50, 0.6);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .metric-val {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--accent-green);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    canvas.spectrum-canvas {
+      width: 100%;
+      height: 75px;
+      background: #020812;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 4px;
+    }
+
+    /* INPUT ADMIN WIFI & KONTROL */
+    .admin-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    input, select {
+      background: #020c1b;
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    /* TABEL PERANGKAT WIFI */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+    }
+
+    th { color: var(--accent-cyan); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020914; }
+    ::-webkit-scrollbar-thumb { background: #007799; border-radius: 3px; }
   </style>
 </head>
 <body>
 
-  <div class="search-box">
-    <span>🔍</span>
-    <input type="text" id="coord-input" placeholder="Cari negara atau koordinat..." />
+  <!-- HEADER -->
+  <header>
+    <div class="brand-title">
+      <div id="net-dot" class="pulse-dot"></div>
+      <div>
+        <h1>JOKOSHOT SIBER MONITORING</h1>
+        <div style="font-size: 0.72rem; color: var(--text-dim);">GLOBAL SEISMIC • CYBER WIFI SONAR • MARITIME & ATMOSPHERE</div>
+      </div>
+      <span class="version-badge">VERSI 20 TERTINGGI</span>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-pill">STATUS: <strong id="conn-status" style="color:var(--accent-green)">ONLINE AUTO-SYNC</strong></div>
+      <div class="status-pill">FOKUS: <strong>INDONESIA • KOTA SUKABUMI</strong></div>
+      <div class="status-pill" id="live-clock">00:00:00 WIB</div>
+    </div>
+  </header>
+
+  <!-- TOMBOL MODE RADAR 3D 360° -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchMode('earth', this)">🌐 1. RADAR GEMPA & TSUNAMI 3D (BMKG + DUNIA)</button>
+    <button class="tab-btn" onclick="switchMode('wifi', this)">📡 2. SONAR WIFI 3D 360° & SIBER JARINGAN</button>
+    <button class="tab-btn" onclick="switchMode('ocean', this)">🌊 3. RADAR GELOMBANG LAUT & AWAN (SUKABUMI - DUNIA)</button>
   </div>
 
-  <div class="tracker-card">
-    <div id="map-wrapper">
-      <!-- Peta Dunia Vektor Tertanam Langsung (100% Muncul Tanpa Internet) -->
-      <svg id="world-svg" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice">
-        <!-- Garis Lintang & Bujur -->
-        <line x1="0" y1="90" x2="360" y2="90" class="grid-line" />
-        <line x1="180" y1="0" x2="180" y2="180" class="grid-line" />
-        <line x1="0" y1="45" x2="360" y2="45" class="grid-line" />
-        <line x1="0" y1="135" x2="360" y2="135" class="grid-line" />
-        <line x1="90" y1="0" x2="90" y2="180" class="grid-line" />
-        <line x1="270" y1="0" x2="270" y2="180" class="grid-line" />
+  <!-- KONTEN UTAMA -->
+  <div class="dashboard-grid">
 
-        <!-- Amerika Utara & Tengah -->
-        <path class="land" d="M 35 28 L 62 20 L 98 22 L 118 35 L 108 55 L 92 68 L 86 78 L 76 74 L 64 58 L 52 44 Z" />
-        <!-- Greenland -->
-        <path class="land" d="M 122 12 L 146 10 L 152 24 L 132 30 Z" />
-        <!-- Amerika Selatan -->
-        <path class="land" d="M 102 84 L 122 88 L 138 106 L 128 134 L 114 156 L 106 154 L 104 124 L 96 102 Z" />
-        <!-- Eropa (Termasuk Albania) -->
-        <path class="land" d="M 172 34 L 194 26 L 214 30 L 216 48 L 200 54 L 186 52 L 174 46 Z" />
-        <!-- Afrika -->
-        <path class="land" d="M 170 58 L 198 58 L 216 74 L 222 96 L 208 128 L 194 134 L 184 108 L 166 84 Z" />
-        <!-- Asia -->
-        <path class="land" d="M 216 28 L 266 22 L 314 28 L 326 48 L 308 68 L 288 78 L 270 76 L 254 84 L 238 72 L 218 56 Z" />
-        <!-- Jepang -->
-        <path class="land" d="M 316 50 L 322 48 L 320 60 L 314 58 Z" />
-        <!-- Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Papua) -->
-        <path class="land" d="M 274 88 L 282 94 L 280 97 L 272 91 Z" />
-        <path class="land" d="M 283 98 L 296 99 L 296 101 L 283 100 Z" />
-        <path class="land" d="M 290 86 L 300 86 L 299 94 L 289 94 Z" />
-        <path class="land" d="M 303 88 L 308 88 L 307 95 L 302 94 Z" />
-        <path class="land" d="M 314 92 L 328 94 L 328 99 L 314 97 Z" />
-        <!-- Australia -->
-        <path class="land" d="M 294 112 L 324 110 L 332 128 L 318 140 L 296 136 L 290 124 Z" />
-
-        <!-- Label Wilayah Utama -->
-        <text x="72" y="48" class="country-label">USA</text>
-        <text x="188" y="46" class="country-label">ALBANIA / EU</text>
-        <text x="284" y="84" class="country-label">INDONESIA</text>
-        <text x="302" y="126" class="country-label">AUSTRALIA</text>
-
-        <!-- Lintasan Orbit Sinusoidal -->
-        <path id="orbit-curve" d="M 0 110 Q 90 35, 180 90 T 360 70" fill="none" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7" />
-        <polyline id="orbit-trail" fill="none" stroke="#4ade80" stroke-width="1.8" />
-
-        <!-- Penanda Satelit ISS -->
-        <g id="iss-dot" transform="translate(298, 92)">
-          <circle r="7" fill="#22c55e" fill-opacity="0.35">
-            <animate attributeName="r" from="3" to="11" dur="1.4s" repeatCount="indefinite" />
-            <animate attributeName="opacity" from="0.9" to="0" dur="1.4s" repeatCount="indefinite" />
-          </circle>
-          <circle r="3" fill="#22c55e" stroke="#ffffff" stroke-width="1" />
-        </g>
-      </svg>
-    </div>
-
-    <div class="top-row">
-      <div class="telemetry-badge">
-        <div style="color:#8b949e; font-size:11px;">NORAD ID #25544</div>
-        <div><strong>ISS Zarya</strong> • Alt <span id="iss-alt">408</span> km</div>
-        <div id="timer-text" style="color:#22c55e;">00min 01s</div>
+    <!-- PANEL KIRI: GEMPA REAL-TIME BMKG & DUNIA -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>🌋 LIVE GEMPA & TSUNAMI (BMKG + USGS)</span>
+        <button class="mini-btn" onclick="fetchAllEarthquakes()">↻ SYNC</button>
       </div>
-      <button class="fullscreen-btn" id="btn-zoom-out" title="Reset Peta">⛶</button>
-    </div>
 
-    <div class="bottom-overlay">
-      <div class="status-header">
-        <div class="sat-avatar">🛰️</div>
-        <div>
-          <div class="status-title" id="status-title">Melacak Orbit ISS...</div>
-          <div class="status-sub">Radar Active • <span id="iss-vel">27,600</span> km/h</div>
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-label">TERBARU INDONESIA (BMKG)</div>
+          <div class="metric-val" id="bmkg-latest-mag" style="color:var(--accent-amber)">Memuat...</div>
+          <div style="font-size:0.7rem; color:#ccc" id="bmkg-latest-loc">Menghubungkan server...</div>
         </div>
-      </div>
-
-      <div class="controls-row">
-        <button class="btn-primary" id="btn-pause">Pause Orbit</button>
-        <button class="btn-circle" id="btn-center" title="Fokus ke ISS">⌖</button>
-        <button class="btn-circle" id="btn-world" title="Peta Dunia">•••</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-header">
-    <h2>Satellites & Sectors</h2>
+        <div class="metric-box">
 
