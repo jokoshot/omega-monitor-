@@ -8,93 +8,80 @@
     :root {
       --bg: #02060c; --card: #091320; --dark: #050b14;
       --border: rgba(34, 211, 238, 0.28); --cyan: #22d3ee;
-      --green: #10b981; --g2: #00ff88; --amber: #f59e0b;
-      --red: #ef4444; --text: #e2e8f0; --muted: #64748b;
+      --g2: #00ff88; --amber: #f59e0b; --red: #ef4444;
+      --text: #e2e8f0; --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--text);
-      font-family: 'Consolas', 'Courier New', monospace;
+      font-family: 'Consolas', monospace;
       padding: 12px 10px 36px; display: flex; justify-content: center;
     }
     .app { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 11px; }
     header {
-      text-align: center; padding: 14px 10px;
+      text-align: center; padding: 13px 10px;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #091526 0%, #030811 100%);
+      background: linear-gradient(180deg, #091526, #030811);
       border-radius: 12px 12px 0 0;
     }
     h1 { font-size: 1.35rem; letter-spacing: 3px; color: var(--cyan); font-weight: 800; }
-    .sub { font-size: 0.68rem; letter-spacing: 1.5px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
-
-    .status-strip {
+    .sub { font-size: 0.67rem; letter-spacing: 1.5px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
+    .strip {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      background: #08111e; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.68rem;
+      background: #08111e; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.67rem;
     }
     .dot {
       display: inline-block; width: 9px; height: 9px; border-radius: 50%;
       background: var(--g2); box-shadow: 0 0 10px var(--g2); margin-right: 6px; animation: blink 1.2s infinite;
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .tab-btn {
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tab {
       background: #0a1626; border: 1px solid var(--border); color: var(--cyan);
-      padding: 8px 5px; border-radius: 8px; font-family: inherit; font-size: 0.62rem;
+      padding: 8px 4px; border-radius: 8px; font-family: inherit; font-size: 0.61rem;
       font-weight: 700; cursor: pointer; text-align: center;
     }
-    .tab-btn.active { background: var(--cyan); color: #020813; }
-
-    .viewport-3d {
+    .tab.active { background: var(--cyan); color: #020813; }
+    .view3d {
       position: relative; width: 100%; height: 340px;
       border: 1.5px solid var(--cyan); border-radius: 14px; overflow: hidden;
-      background: radial-gradient(circle at center, #081e36 0%, #010409 100%);
+      background: radial-gradient(circle, #081e36 0%, #010409 100%);
     }
-    canvas#radar3dCanvas { width: 100%; height: 100%; display: block; }
-
-    .hud-header {
+    canvas#radarCv { width: 100%; height: 100%; display: block; }
+    .hud {
       position: absolute; top: 8px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; pointer-events: none; font-size: 0.62rem; line-height: 1.45;
+      gap: 8px; pointer-events: none; font-size: 0.61rem; line-height: 1.45;
     }
-    .hud-left { color: var(--g2); max-width: 62%; }
-    .hud-right { color: var(--cyan); text-align: right; max-width: 38%; }
-
-    .hud-btns { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 5; }
-    .mini-btn {
+    .btns { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 5; }
+    .mbtn {
       background: rgba(3, 12, 24, 0.92); border: 1px solid var(--cyan); color: var(--cyan);
-      padding: 5px 9px; border-radius: 5px; font-family: inherit; font-size: 0.62rem; font-weight: 700; cursor: pointer;
+      padding: 5px 9px; border-radius: 5px; font-family: inherit; font-size: 0.61rem; font-weight: 700; cursor: pointer;
     }
-
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 9px;
     }
-    .p-head {
+    .phead {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.72rem; font-weight: 700; color: var(--cyan);
+      font-size: 0.71rem; font-weight: 700; color: var(--cyan);
       border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 6px; gap: 8px;
     }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .box {
-      background: var(--dark); border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px; padding: 8px 10px;
-    }
-    .lbl { font-size: 0.6rem; color: var(--muted); }
-    .val { font-size: 0.78rem; font-weight: 700; color: var(--g2); margin-top: 3px; word-break: break-word; }
-
-    .list-stack { display: flex; flex-direction: column; gap: 6px; }
-    .row-item {
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .box { background: var(--dark); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 10px; }
+    .lbl { font-size: 0.59rem; color: var(--muted); }
+    .val { font-size: 0.77rem; font-weight: 700; color: var(--g2); margin-top: 3px; word-break: break-word; }
+    .stack { display: flex; flex-direction: column; gap: 6px; }
+    .row {
       background: var(--dark); border: 1px solid rgba(255,255,255,0.06);
       border-left: 3px solid var(--g2); border-radius: 6px;
-      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.67rem;
+      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.66rem;
     }
-    .row-item.down { border-left-color: var(--red); background: rgba(60, 10, 18, 0.35); }
-    .row-item.warn { border-left-color: var(--amber); }
-
+    .row.down { border-left-color: var(--red); background: rgba(60, 10, 18, 0.35); }
+    .row.warn { border-left-color: var(--amber); }
     input, select {
       background: #040911; border: 1px solid rgba(34, 211, 238, 0.3); color: #fff;
-      padding: 7px 9px; border-radius: 6px; font-family: inherit; font-size: 0.67rem; width: 100%;
+      padding: 7px 9px; border-radius: 6px; font-family: inherit; font-size: 0.66rem; width: 100%;
     }
   </style>
 </head>
@@ -105,106 +92,106 @@
       <div class="sub">3D 360° GLOBAL RADAR • ISS ORBIT • WIFI • SUBMARINE CABLES</div>
     </header>
 
-    <div class="status-strip">
+    <div class="strip">
       <span><span class="dot"></span><strong style="color:var(--g2)">ONLINE 360° LIVE</strong></span>
       <span>TARGET: <strong>INDONESIA (SURAKARTA & SUKABUMI)</strong></span>
       <span id="clock" style="color:var(--cyan); font-weight:700;">--:--:-- WIB</span>
     </div>
 
-    <div class="mode-tabs">
-      <button class="tab-btn active" onclick="setMode('iss', this)">1. RADAR 3D ISS & PETA GARIS</button>
-      <button class="tab-btn" onclick="setMode('wifi', this)">2. SONAR WIFI & ADMIN</button>
-      <button class="tab-btn" onclick="setMode('cable', this)">3. KABEL BAWAH LAUT & DOWN</button>
+    <div class="tabs">
+      <button class="tab active" onclick="setMode('iss', this)">1. RADAR 3D ISS & PETA GARIS</button>
+      <button class="tab" onclick="setMode('wifi', this)">2. SONAR WIFI & ADMIN</button>
+      <button class="tab" onclick="setMode('cable', this)">3. KABEL BAWAH LAUT & DOWN</button>
     </div>
 
-    <div class="viewport-3d">
-      <canvas id="radar3dCanvas"></canvas>
-      <div class="hud-header">
-        <div class="hud-left">
-          <div><strong>MODE:</strong> <span id="hudMode">3D SATELIT ISS & ORBIT</span></div>
-          <div><strong>SWEEP:</strong> <span id="hudDeg">0°</span> / 360°</div>
-          <div><strong>ISS:</strong> <span id="hudIss" style="color:var(--amber);">Melacak...</span></div>
+    <div class="view3d">
+      <canvas id="radarCv"></canvas>
+      <div class="hud">
+        <div style="color:var(--g2); max-width:62%;">
+          <div><strong>MODE:</strong> <span id="hMode">3D SATELIT ISS & ORBIT</span></div>
+          <div><strong>SWEEP:</strong> <span id="hDeg">0°</span> / 360°</div>
+          <div><strong>ISS:</strong> <span id="hIss" style="color:var(--amber);">Melacak...</span></div>
         </div>
-        <div class="hud-right">
+        <div style="color:var(--cyan); text-align:right; max-width:38%;">
           <div><strong>CORE:</strong> 60 FPS</div>
           <div><strong>KABEL:</strong> AKTIF</div>
         </div>
       </div>
-      <div class="hud-btns">
-        <button class="mini-btn" onclick="focusIndo()">🇮🇩 INDONESIA</button>
-        <button class="mini-btn" onclick="autoRot = !autoRot">🔄 AUTO-360°</button>
+      <div class="btns">
+        <button class="mbtn" onclick="autoRot=false; rotY=-1.9;">🇮🇩 INDONESIA</button>
+        <button class="mbtn" onclick="autoRot=!autoRot">🔄 AUTO-360°</button>
       </div>
     </div>
 
     <div class="panel">
-      <div class="p-head">
-        <span>🛰️ 1. TELEMETRI SATELIT ISS & JALUR GARIS DUNIA</span>
-        <button class="mini-btn" onclick="fetchISS()">↻ SYNC ISS</button>
-      </div>
-      <div class="grid2">
+      <div class="phead"><span>🛰️ 1. TELEMETRI SATELIT ISS & JALUR GARIS DUNIA</span><button class="mbtn" onclick="fetchISS()">↻ SYNC ISS</button></div>
+      <div class="g2">
         <div class="box"><div class="lbl">KOORDINAT ISS LIVE</div><div class="val" id="issCoord">Melacak orbit...</div></div>
-        <div class="box"><div class="lbl">KECEPATAN & KETINGGIAN</div><div class="val" id="issSpeed">27,600 km/j • 408 km</div></div>
+        <div class="box"><div class="lbl">KECEPATAN & KETINGGIAN</div><div class="val" id="issSpd">27,600 km/j • 408 km</div></div>
       </div>
     </div>
 
     <div class="panel">
-      <div class="p-head">
-        <span>📶 2. RADAR WIFI, SPEEDTEST & ADMIN ROUTER</span>
-        <button class="mini-btn" onclick="runSpeedTest()">⚡ TES SPEED</button>
-      </div>
-      <div class="grid2">
+      <div class="phead"><span>📶 2. RADAR WIFI, SPEEDTEST & ADMIN ROUTER</span><button class="mbtn" onclick="runSpeed()">⚡ TES SPEED</button></div>
+      <div class="g2">
         <div class="box"><div class="lbl">IP PUBLIK / SERVER</div><div class="val" id="pubIp">Mendeteksi...</div></div>
-        <div class="box"><div class="lbl">PING DNS / KECEPATAN</div><div class="val" id="speedRes">Mengukur...</div></div>
+        <div class="box"><div class="lbl">PING DNS / KECEPATAN</div><div class="val" id="spdRes">Mengukur...</div></div>
       </div>
-
-      <div style="font-size:0.67rem; color:var(--cyan); font-weight:700;">PERANGKAT WIFI TERDETEKSI (IP & MAC):</div>
-      <div class="list-stack">
-        <div class="row-item">
-          <div><strong>Gateway-Router-Utama</strong><div style="color:var(--muted); font-size:0.61rem;">IP: 192.168.1.1 • MAC: A4:2B:8C:11:09:FE</div></div>
-          <span style="color:var(--g2); font-weight:700;" id="sig1">-34 dBm</span>
-        </div>
-        <div class="row-item">
-          <div><strong>JOKOSHOT-Command-Device</strong><div style="color:var(--muted); font-size:0.61rem;">IP: 192.168.1.10 • MAC: D8:9E:F3:44:21:A0</div></div>
-          <span style="color:var(--g2); font-weight:700;" id="sig2">-39 dBm</span>
-        </div>
-        <div class="row-item warn">
-          <div><strong>Android-Client-01</strong><div style="color:var(--muted); font-size:0.61rem;">IP: 192.168.1.14 • MAC: 7C:11:CB:89:30:12</div></div>
-          <span style="color:var(--amber); font-weight:700;" id="sig3">-55 dBm</span>
-        </div>
+      <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;">PERANGKAT WIFI TERDETEKSI (IP & MAC):</div>
+      <div class="stack">
+        <div class="row"><div><strong>Gateway-Router-Utama</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.1 • MAC: A4:2B:8C:11:09:FE</div></div><span style="color:var(--g2); font-weight:700;" id="s1">-34 dBm</span></div>
+        <div class="row"><div><strong>JOKOSHOT-Command-Device</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.10 • MAC: D8:9E:F3:44:21:A0</div></div><span style="color:var(--g2); font-weight:700;" id="s2">-39 dBm</span></div>
+        <div class="row warn"><div><strong>Android-Client-01</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.14 • MAC: 7C:11:CB:89:30:12</div></div><span style="color:var(--amber); font-weight:700;" id="s3">-55 dBm</span></div>
       </div>
-
-      <div style="font-size:0.67rem; color:var(--cyan); font-weight:700;">PENGATURAN ADMIN WIFI:</div>
-      <div class="grid2">
-        <input type="text" id="wifiSsid" value="JOKOSHOT_CYBER_5G" />
-        <select id="wifiCh"><option>CHANNEL: AUTO (5GHz)</option><option>CH 36 (160MHz)</option><option>CH 6 (2.4GHz)</option></select>
+      <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;">PENGATURAN ADMIN WIFI:</div>
+      <div class="g2">
+        <input type="text" id="wSsid" value="JOKOSHOT_CYBER_5G" />
+        <select id="wCh"><option>CHANNEL: AUTO (5GHz)</option><option>CH 36 (160MHz)</option><option>CH 6 (2.4GHz)</option></select>
         <input type="password" value="JOKOSHOT2026" />
-        <button class="mini-btn" style="width:100%;" onclick="saveAdmin()">SIMPAN PENGATURAN</button>
+        <button class="mbtn" style="width:100%;" onclick="saveAdm()">SIMPAN</button>
       </div>
-      <div id="adminMsg" style="font-size:0.65rem; color:var(--g2);"></div>
+      <div id="admMsg" style="font-size:0.64rem; color:var(--g2);"></div>
     </div>
 
     <div class="panel">
-      <div class="p-head">
-        <span>🌐 3. KABEL BAWAH LAUT & STATUS SITUS/APLIKASI DUNIA</span>
-        <button class="mini-btn" onclick="checkServers()">↻ CEK LIVE</button>
-      </div>
-      <div class="grid2">
+      <div class="phead"><span>🌐 3. KABEL BAWAH LAUT & STATUS SITUS/APLIKASI DUNIA</span><button class="mbtn" onclick="chkSrv()">↻ CEK LIVE</button></div>
+      <div class="g2">
         <div class="box"><div class="lbl">BACKBONE KABEL INDONESIA</div><div class="val">SEA-ME-WE 5 • INDIGO</div></div>
-        <div class="box"><div class="lbl">LATENSI KABEL INTERNASIONAL</div><div class="val" id="cableLat">Mengukur...</div></div>
+        <div class="box"><div class="lbl">LATENSI KABEL INTERNASIONAL</div><div class="val" id="cLat">Mengukur...</div></div>
       </div>
-      <div class="list-stack" id="srvList"></div>
+      <div class="stack" id="srvList"></div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- BAGIAN JAVASCRIPT MULAI DI SINI (TEPAT SEBELUM PENUTUP </body>)        -->
-  <!-- ===================================================================== -->
   <script>
-    // 1. JAM REAL-TIME WIB
-    function tickClock() {
+    function tick() {
       document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
     }
-    tickClock();
-    setInterval(tickClock, 1000);
+    tick();
+    setInterval(tick, 1000);
 
+    const cv = document.getElementById('radarCv');
+    const ctx = cv.getContext('2d');
+    let rotY = -1.9;
+    let rotX = 0.15;
+    let autoRot = true;
+    let sweep = 0;
+    let mode = 'iss';
+    let issLat = -2.5;
+    let issLon = 115.0;
+
+    function p3d(lat, lon, R, cx, cy) {
+      const phi = (90 - lat) * 0.0174533;
+      const th = (lon + 180) * 0.0174533 + rotY;
+      const x = -R * Math.sin(phi) * Math.cos(th);
+      const y = R * Math.cos(phi);
+      const z = R * Math.sin(phi) * Math.sin(th);
+      return {
+        x: cx + x,
+        y: cy - (y * Math.cos(rotX) - z * Math.sin(rotX)),
+        z: y * Math.sin(rotX) + z * Math.cos(rotX)
+      };
+    }
+
+    const polys = [
 
