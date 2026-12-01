@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Omega Monitor - Satellite & Orbit Tracker</title>
 
   <style>
@@ -51,7 +50,7 @@
       border: 2px solid #22c55e;
       border-radius: 24px;
       overflow: hidden;
-      background-color: #0d131a;
+      background-color: #0b131e;
       height: 410px;
       display: flex;
       flex-direction: column;
@@ -60,7 +59,6 @@
       box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
     }
 
-    /* Kanvas Peta Negara SVG */
     #map-wrapper {
       position: absolute;
       top: 0;
@@ -68,33 +66,34 @@
       width: 100%;
       height: 100%;
       z-index: 1;
-      overflow: hidden;
-      background: radial-gradient(circle at center, #13202e 0%, #090d12 100%);
+      background: radial-gradient(circle at 50% 45%, #13273a 0%, #090f17 100%);
     }
 
     #world-svg {
       width: 100%;
       height: 100%;
       display: block;
-      transition: transform 0.5s ease;
     }
 
-    .country-shape {
-      fill: #1e2d3d;
+    .land {
+      fill: #1e3a52;
       stroke: #38bdf8;
-      stroke-width: 0.4;
-      stroke-opacity: 0.5;
-      transition: fill 0.2s;
+      stroke-width: 0.7;
+      stroke-linejoin: round;
     }
 
-    .country-shape:hover {
-      fill: #264653;
+    .country-label {
+      fill: #7dd3fc;
+      font-size: 5px;
+      font-weight: 600;
+      opacity: 0.75;
+      pointer-events: none;
     }
 
     .grid-line {
       stroke: #22c55e;
-      stroke-width: 0.25;
-      stroke-opacity: 0.18;
+      stroke-width: 0.3;
+      stroke-opacity: 0.22;
       stroke-dasharray: 2, 2;
     }
 
@@ -136,7 +135,7 @@
       position: relative;
       z-index: 2;
       padding: 18px 16px 16px;
-      background: linear-gradient(to top, rgba(11, 14, 17, 0.95) 55%, rgba(11, 14, 17, 0.35) 85%, transparent);
+      background: linear-gradient(to top, rgba(11, 14, 17, 0.95) 55%, rgba(11, 14, 17, 0.25) 85%, transparent);
     }
 
     .status-header {
@@ -280,8 +279,9 @@
 
   <div class="tracker-card">
     <div id="map-wrapper">
+      <!-- Peta Dunia Vektor Tertanam Langsung (100% Muncul Tanpa Internet) -->
       <svg id="world-svg" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice">
-        <!-- Garis Grid Koordinat -->
+        <!-- Garis Lintang & Bujur -->
         <line x1="0" y1="90" x2="360" y2="90" class="grid-line" />
         <line x1="180" y1="0" x2="180" y2="180" class="grid-line" />
         <line x1="0" y1="45" x2="360" y2="45" class="grid-line" />
@@ -289,19 +289,46 @@
         <line x1="90" y1="0" x2="90" y2="180" class="grid-line" />
         <line x1="270" y1="0" x2="270" y2="180" class="grid-line" />
 
-        <!-- Layer Negara (Diisi Otomatis oleh GeoJSON) -->
-        <g id="countries-layer"></g>
+        <!-- Amerika Utara & Tengah -->
+        <path class="land" d="M 35 28 L 62 20 L 98 22 L 118 35 L 108 55 L 92 68 L 86 78 L 76 74 L 64 58 L 52 44 Z" />
+        <!-- Greenland -->
+        <path class="land" d="M 122 12 L 146 10 L 152 24 L 132 30 Z" />
+        <!-- Amerika Selatan -->
+        <path class="land" d="M 102 84 L 122 88 L 138 106 L 128 134 L 114 156 L 106 154 L 104 124 L 96 102 Z" />
+        <!-- Eropa (Termasuk Albania) -->
+        <path class="land" d="M 172 34 L 194 26 L 214 30 L 216 48 L 200 54 L 186 52 L 174 46 Z" />
+        <!-- Afrika -->
+        <path class="land" d="M 170 58 L 198 58 L 216 74 L 222 96 L 208 128 L 194 134 L 184 108 L 166 84 Z" />
+        <!-- Asia -->
+        <path class="land" d="M 216 28 L 266 22 L 314 28 L 326 48 L 308 68 L 288 78 L 270 76 L 254 84 L 238 72 L 218 56 Z" />
+        <!-- Jepang -->
+        <path class="land" d="M 316 50 L 322 48 L 320 60 L 314 58 Z" />
+        <!-- Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Papua) -->
+        <path class="land" d="M 274 88 L 282 94 L 280 97 L 272 91 Z" />
+        <path class="land" d="M 283 98 L 296 99 L 296 101 L 283 100 Z" />
+        <path class="land" d="M 290 86 L 300 86 L 299 94 L 289 94 Z" />
+        <path class="land" d="M 303 88 L 308 88 L 307 95 L 302 94 Z" />
+        <path class="land" d="M 314 92 L 328 94 L 328 99 L 314 97 Z" />
+        <!-- Australia -->
+        <path class="land" d="M 294 112 L 324 110 L 332 128 L 318 140 L 296 136 L 290 124 Z" />
 
-        <!-- Jejak Garis Orbit -->
-        <polyline id="orbit-trail" fill="none" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="2,2" />
+        <!-- Label Wilayah Utama -->
+        <text x="72" y="48" class="country-label">USA</text>
+        <text x="188" y="46" class="country-label">ALBANIA / EU</text>
+        <text x="284" y="84" class="country-label">INDONESIA</text>
+        <text x="302" y="126" class="country-label">AUSTRALIA</text>
 
-        <!-- Titik Satelit ISS -->
+        <!-- Lintasan Orbit Sinusoidal -->
+        <path id="orbit-curve" d="M 0 110 Q 90 35, 180 90 T 360 70" fill="none" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7" />
+        <polyline id="orbit-trail" fill="none" stroke="#4ade80" stroke-width="1.8" />
+
+        <!-- Penanda Satelit ISS -->
         <g id="iss-dot" transform="translate(298, 92)">
-          <circle r="6" fill="#22c55e" fill-opacity="0.3">
-            <animate attributeName="r" from="3" to="9" dur="1.5s" repeatCount="indefinite" />
-            <animate attributeName="opacity" from="0.8" to="0" dur="1.5s" repeatCount="indefinite" />
+          <circle r="7" fill="#22c55e" fill-opacity="0.35">
+            <animate attributeName="r" from="3" to="11" dur="1.4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" from="0.9" to="0" dur="1.4s" repeatCount="indefinite" />
           </circle>
-          <circle r="2.6" fill="#22c55e" stroke="#ffffff" stroke-width="0.8" />
+          <circle r="3" fill="#22c55e" stroke="#ffffff" stroke-width="1" />
         </g>
       </svg>
     </div>
@@ -312,7 +339,7 @@
         <div><strong>ISS Zarya</strong> • Alt <span id="iss-alt">408</span> km</div>
         <div id="timer-text" style="color:#22c55e;">00min 01s</div>
       </div>
-      <button class="fullscreen-btn" id="btn-zoom-out" title="Reset Zoom">⛶</button>
+      <button class="fullscreen-btn" id="btn-zoom-out" title="Reset Peta">⛶</button>
     </div>
 
     <div class="bottom-overlay">
@@ -334,56 +361,4 @@
 
   <div class="section-header">
     <h2>Satellites & Sectors</h2>
-    <span id="reset-orbit">All orbits &gt;</span>
-  </div>
-
-  <div class="sectors-grid">
-    <div class="sector-card" onclick="focusCountry(41.15, 20.17, 'Albania')">
-      <div class="sector-flag">🇦🇱</div>
-      <div class="sector-name">Albania</div>
-      <div class="sector-desc">Low Latency</div>
-    </div>
-
-    <div class="sector-card" onclick="focusCountry(39.82, -98.58, 'United States')">
-      <div class="sector-flag">🇺🇸</div>
-      <div class="sector-name">United States</div>
-      <div class="sector-desc">NASA Ground</div>
-    </div>
-
-    <div class="sector-card" onclick="focusCountry(-2.54, 118.01, 'Indonesia')">
-      <div class="sector-flag">🇮🇩</div>
-      <div class="sector-name">Indonesia</div>
-      <div class="sector-desc">Equatorial</div>
-    </div>
-  </div>
-
-  <div class="section-header">
-    <h2>Telemetry & Signal ⓘ</h2>
-  </div>
-  <div class="telemetry-footer">
-    <span>Lat: <strong id="lat-val">-2.54°</strong></span>
-    <span>Lon: <strong id="lon-val">118.01°</strong></span>
-    <span>Vis: <strong id="vis-val">Daylight</strong></span>
-  </div>
-
-  <script>
-    // 1. Paksa hapus cache Service Worker lama
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(regs) {
-        for (let r of regs) r.unregister();
-      });
-    }
-
-    const svgEl = document.getElementById('world-svg');
-    const countriesLayer = document.getElementById('countries-layer');
-    const issDot = document.getElementById('iss-dot');
-    const orbitTrail = document.getElementById('orbit-trail');
-
-    let isPaused = false;
-    let seconds = 1;
-    let pointsHistory = '';
-    let currentLat = -2.54;
-    let currentLon = 118.01;
-
-    // Konversi Koordinat Lat/Lon ke Posisi SVG (0..360, 0..180)
 
