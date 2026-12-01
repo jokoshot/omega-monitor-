@@ -3,371 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKOSHOT CYBER — SIBER INDONESIA COMMAND CENTER</title>
+  <title>JOKOSHOT CYBER — QUANTUM AI v30 COMMAND CENTER</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #04090e;
-      --card: #0c1622;
-      --card-border: rgba(56, 189, 248, 0.16);
-      --cyan: #22d3ee;
-      --green: #10b981;
-      --green-bright: #00ff88;
-      --purple: #818cf8;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --text: #e2e8f0;
-      --muted: #64748b;
+      --bg: #03070c; --card: #0b1521; --dark: #060c14;
+      --border: rgba(34, 211, 238, 0.24); --cyan: #22d3ee;
+      --green: #10b981; --g2: #00ff88; --purple: #818cf8;
+      --amber: #f59e0b; --red: #ef4444; --text: #e2e8f0; --muted: #64748b;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      min-height: 100vh;
-      padding: 16px 14px 32px;
-      display: flex;
-      justify-content: center;
+      background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace;
+      padding: 14px 12px 32px; display: flex; justify-content: center; transition: 0.3s;
     }
-
-    .app {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* HEADER UTAMA SEPERTI GAMBAR */
-    header {
-      text-align: center;
-      padding: 16px 10px 18px;
-      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
-    }
-
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--cyan);
-      text-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
-    }
-
-    .subtitle {
-      font-size: 0.78rem;
-      letter-spacing: 2.5px;
-      color: #cbd5e1;
-      margin-top: 6px;
-      font-weight: 700;
-    }
-
-    .bracket-tag {
-      font-size: 0.68rem;
-      color: var(--cyan);
-      letter-spacing: 1px;
-      margin-top: 6px;
-    }
-
-    /* BARIS EQUALIZER SPEKTRUM HIJAU + STATUS ONLINE */
-    .top-telemetry {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: center;
-    }
-
+    body.lockdown { --cyan: #f87171; --border: rgba(239, 68, 68, 0.45); background: #0d0406; }
+    .app { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 11px; }
+    header { text-align: center; padding: 12px 8px 14px; border-bottom: 1px solid var(--border); }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: 1.45rem; letter-spacing: 3px; color: var(--cyan); }
+    .sub { font-size: 0.72rem; letter-spacing: 2px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
+    .tag { font-size: 0.62rem; color: var(--g2); margin-top: 4px; }
+    .top-bar { display: grid; grid-template-columns: 1fr auto; gap: 9px; align-items: center; }
     .eq-box {
-      background: #09121c;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      height: 46px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 4px;
+      background: #09121c; border: 1px solid var(--border); border-radius: 10px;
+      height: 44px; padding: 7px 9px; display: flex; align-items: flex-end; gap: 4px;
     }
-
-    .eq-bar {
-      flex: 1;
-      background: linear-gradient(180deg, var(--green-bright), var(--green));
-      border-radius: 4px;
-      height: 30%;
-      min-height: 5px;
-      box-shadow: 0 0 8px rgba(0, 255, 136, 0.35);
-      transition: height 0.14s ease;
+    .eq-b {
+      flex: 1; background: linear-gradient(180deg, var(--g2), var(--green));
+      border-radius: 4px; height: 30%; min-height: 5px; box-shadow: 0 0 8px rgba(0,255,136,0.35); transition: 0.12s;
     }
-
-    .online-pill {
-      background: #0c1622;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 10px;
-      height: 46px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--green-bright);
-      letter-spacing: 1px;
+    .pill {
+      background: #0c1622; border: 1px solid rgba(16,185,129,0.4); border-radius: 10px;
+      height: 44px; padding: 0 13px; display: flex; align-items: center; gap: 7px;
+      font-size: 0.75rem; font-weight: 700; color: var(--g2);
     }
-
-    .online-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--green-bright);
-      box-shadow: 0 0 10px var(--green-bright);
-      animation: pulse 1.4s infinite;
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g2); box-shadow: 0 0 10px var(--g2); animation: blink 1.4s infinite; }
+    .pill.off { color: var(--red); border-color: rgba(239,68,68,0.4); }
+    .pill.off .dot { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .lock-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0a121d; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; gap: 8px;
     }
-
-    .online-pill.off {
-      color: var(--red);
-      border-color: rgba(239, 68, 68, 0.4);
+    .btn-lock {
+      background: rgba(239,68,68,0.16); border: 1px solid var(--red); color: #fca5a5;
+      padding: 6px 11px; border-radius: 6px; font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer;
     }
-
-    .online-pill.off .online-dot {
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red);
+    .btn-lock.active { background: var(--red); color: #fff; box-shadow: 0 0 14px rgba(239,68,68,0.6); }
+    .m-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 13px; display: flex; flex-direction: column; gap: 6px;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.9); }
+    .m-row { display: flex; justify-content: space-between; font-size: 0.73rem; font-weight: 700; }
+    .track { width: 100%; height: 8px; background: #172334; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 99px; transition: width 0.5s; position: relative; }
+    .fill::after {
+      content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 45px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      animation: shim 2.2s infinite linear;
     }
-
-    /* 4 KARTU INDIKATOR PROGRESS BAR PANJANG */
-    .metric-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    @keyframes shim { 0% { transform: translateX(-60px); } 100% { transform: translateX(550px); } }
+    .c-cyan { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .c-green { background: linear-gradient(90deg, #059669, #10b981); }
+    .c-purp { background: linear-gradient(90deg, #6366f1, #a78bfa); }
+    .frame {
+      border: 1.5px solid var(--border); border-radius: 13px; padding: 11px;
+      background: var(--dark); display: flex; flex-direction: column; gap: 10px;
     }
-
-    .m-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+    .head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; font-weight: 700; color: var(--cyan);
+      border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 6px; gap: 6px;
     }
-
-    .m-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #e2e8f0;
+    .btn {
+      background: #0f1f30; border: 1px solid rgba(34,211,238,0.45); color: var(--cyan);
+      padding: 4px 9px; border-radius: 5px; font-family: inherit; font-size: 0.64rem; font-weight: 700; cursor: pointer;
     }
-
-    .m-pct {
-      color: var(--cyan);
-      font-size: 0.82rem;
+    .btn.active, .btn:hover { background: var(--cyan); color: #03080f; }
+    .btn-s {
+      padding: 3px 6px; border-radius: 4px; font-size: 0.6rem; font-family: inherit; font-weight: 700;
+      cursor: pointer; border: 1px solid rgba(239,68,68,0.5); background: rgba(239,68,68,0.14); color: #fca5a5;
     }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #172334;
-      border-radius: 99px;
-      overflow: hidden;
-      position: relative;
+    .btn-s.q { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.14); color: var(--g2); margin-right: 3px; }
+    .radar-wrap {
+      position: relative; background: radial-gradient(circle, #0a1e32 0%, #040a12 100%);
+      border: 1px solid rgba(0,255,136,0.3); border-radius: 9px; overflow: hidden;
     }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.6s ease;
-      position: relative;
+    canvas#radarCv { width: 100%; height: 195px; display: block; }
+    .hud {
+      position: absolute; top: 7px; left: 9px; right: 9px;
+      display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--g2); pointer-events: none;
     }
-
-    /* Efek kilau bergerak di dalam bar panjang */
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; bottom: 0; width: 45px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-      animation: shimmer 2.2s infinite linear;
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .tbox { background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 7px 9px; }
+    .tl { font-size: 0.6rem; color: var(--muted); }
+    .tv { font-size: 0.78rem; font-weight: 700; color: var(--g2); margin-top: 2px; word-break: break-word; }
+    .ch-box { background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 8px; }
+    canvas#wifiCv { width: 100%; height: 74px; display: block; margin-top: 5px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .nrow {
+      background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--green);
+      border-radius: 6px; padding: 7px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.67rem; gap: 6px;
     }
-
-    @keyframes shimmer {
-      0% { transform: translateX(-60px); }
-      100% { transform: translateX(480px); }
+    .nrow.blk { border-left-color: var(--red); opacity: 0.55; }
+    .nrow.pri { border-left-color: var(--cyan); }
+    .nrow.wrn { border-left-color: var(--amber); }
+    input, select {
+      background: #050b12; border: 1px solid rgba(56,189,248,0.25); color: #f8fafc;
+      padding: 6px 8px; border-radius: 5px; font-family: inherit; font-size: 0.67rem; width: 100%;
     }
-
-    .fill-cyan { background: linear-gradient(90deg, #0284c7, #38bdf8); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
-    .fill-green { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
-    .fill-purple { background: linear-gradient(90deg, #6366f1, #a78bfa); box-shadow: 0 0 10px rgba(129, 140, 248, 0.5); }
-
-    /* PANEL KONTROL CHANNEL & WAVEFORM SEISMOGRAF */
-    .outer-frame {
-      border: 1.5px solid rgba(16, 185, 129, 0.45);
-      border-radius: 16px;
-      padding: 12px;
-      background: #070e17;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .inner-box {
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 12px;
-      padding: 12px;
-      background: #0a1420;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      align-items: flex-start;
-    }
-
-    .ch-btn {
-      background: #0f1d2e;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #e2e8f0;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .ch-btn.active, .ch-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
-    }
-
-    .seismo-box {
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 12px;
-      background: #09131e;
-    }
-
-    .seismo-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    canvas#seismoCanvas {
-      width: 100%;
-      height: 68px;
-      display: block;
-      background: #050b12;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .live-info {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-top: 8px;
-      line-height: 1.5;
+    canvas#seisCv { width: 100%; height: 48px; display: block; background: #050b12; border-radius: 5px; margin-top: 5px; }
+    .qfeed { max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+    .qcard { background: #0b1522; border-left: 3px solid var(--amber); padding: 6px 8px; border-radius: 4px; font-size: 0.66rem; }
+    .qcard.bmkg { border-left-color: var(--g2); }
+    .qcard.high { border-left-color: var(--red); }
+    .console {
+      background: #04080d; border: 1px solid rgba(0,255,136,0.25); border-radius: 6px;
+      padding: 7px 8px; height: 80px; overflow-y: auto; font-size: 0.62rem; color: var(--g2); line-height: 1.45;
     }
   </style>
 </head>
 <body>
-
   <div class="app">
-    <!-- HEADER -->
     <header>
       <h1>JOKOSHOT CYBER</h1>
-      <div class="subtitle">SIBER INDONESIA COMMAND CENTER</div>
-      <div class="bracket-tag">[ MONITORING SISTEM SIBER & JARINGAN SATELIT ]</div>
+      <div class="sub">SIBER INDONESIA COMMAND CENTER</div>
+      <div class="tag">[ QUANTUM AI v30 • ZERO-TRUST WIFI 7 • SATELIT & SEISMIK ]</div>
     </header>
 
-    <!-- BARIS EQUALIZER HIJAU + STATUS ONLINE -->
-    <div class="top-telemetry">
+    <div class="top-bar">
       <div class="eq-box" id="eqBox"></div>
-      <div class="online-pill" id="onlinePill">
-        <span class="online-dot"></span>
-        <span id="onlineText">ONLINE</span>
-      </div>
+      <div class="pill" id="onPill"><span class="dot"></span><span id="onTxt">ONLINE</span></div>
     </div>
 
-    <!-- 4 KARTU INDIKATOR PROGRESS BAR -->
-    <div class="metric-card">
-      <div class="m-row">
-        <span class="m-label">🖥️ SERVER INTERNET</span>
-        <span class="m-pct" id="pct-srv">91%</span>
+    <div class="lock-bar">
+      <div style="font-size:0.66rem;">
+        <div style="color:var(--muted);">AI THREAT SHIELD</div>
+        <div id="shSt" style="color:var(--g2); font-weight:700;">NORMAL • 0 INTRUSI</div>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill fill-cyan" id="bar-srv" style="width: 91%;"></div>
-      </div>
+      <button class="btn-lock" id="lkBtn" onclick="toggleLock()">🛡️ LOCKDOWN SIBER</button>
     </div>
 
-    <div class="metric-card">
-      <div class="m-row">
-        <span class="m-label">📡 JARINGAN SATELIT</span>
-        <span class="m-pct" id="pct-sat">93%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill fill-green" id="bar-sat" style="width: 93%;"></div>
-      </div>
+    <div class="m-card">
+      <div class="m-row"><span>🖥️ SERVER INTERNET</span><span style="color:var(--cyan)" id="p1">93%</span></div>
+      <div class="track"><div class="fill c-cyan" id="b1" style="width:93%"></div></div>
+    </div>
+    <div class="m-card">
+      <div class="m-row"><span>📡 JARINGAN SATELIT LEO & WIFI 7</span><span style="color:var(--cyan)" id="p2">95%</span></div>
+      <div class="track"><div class="fill c-green" id="b2" style="width:95%"></div></div>
+    </div>
+    <div class="m-card">
+      <div class="m-row"><span>💻 KEAMANAN SISTEM (AI ZERO-TRUST)</span><span style="color:var(--cyan)">100%</span></div>
+      <div class="track"><div class="fill c-purp" style="width:100%"></div></div>
+    </div>
+    <div class="m-card">
+      <div class="m-row"><span>🛡️ KEAMANAN ANDROID & ENDPOINT</span><span style="color:var(--cyan)" id="p4">94%</span></div>
+      <div class="track"><div class="fill c-green" id="b4" style="width:94%"></div></div>
     </div>
 
-    <div class="metric-card">
-      <div class="m-row">
-        <span class="m-label">💻 KEAMANAN SISTEM</span>
-        <span class="m-pct" id="pct-sys">100%</span>
+    <div class="frame">
+      <div class="head">
+        <span>🛰️ RADAR SATELIT LEO • SIBER • SUKABUMI</span>
+        <span id="clk" style="color:var(--g2); font-size:0.66rem;">00:00:00 WIB</span>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill fill-purple" id="bar-sys" style="width: 100%;"></div>
+      <div class="radar-wrap">
+        <div class="hud"><span>SONAR: <strong id="deg">0°</strong>/360°</span><span>TARGET: <strong>SUKABUMI (-6.92°, 106.93°)</strong></span></div>
+        <canvas id="radarCv"></canvas>
       </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="m-row">
-        <span class="m-label">🛡️ KEAMANAN ANDROID</span>
-        <span class="m-pct" id="pct-and">92%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill fill-green" id="bar-and" style="width: 92%;"></div>
-      </div>
-    </div>
-
-    <!-- PANEL CHANNEL & WAVEFORM SEISMOGRAF -->
-    <div class="outer-frame">
-      <div class="inner-box">
-        <button class="ch-btn" onclick="selectChannel(this, 'CH-4 CB DUNIA • FREKUENSI 27.185 MHz')">CH-4 CB DUNIA</button>
-        <button class="ch-btn" onclick="selectChannel(this, 'CH-5 BERITA DUNIA • FEED SIBER GLOBAL')">CH-5 BERITA DUNIA</button>
-        <button class="ch-btn" onclick="selectChannel(this, 'AUTO-SCAN • PEMINDAIAN SPEKTRUM AKTIF')">AUTO-SCAN</button>
-        <button class="ch-btn active" onclick="selectChannel(this, 'ANTENA WEBSDR DUNIA • SINKRONISASI SATELIT')">🌐 ANTENA WEBSDR DUNIA</button>
-        <div id="chStatus" style="font-size:0.7rem; color:var(--cyan); margin-top:2px;">AKTIF: ANTENA WEBSDR DUNIA</div>
-      </div>
-
-      <div class="seismo-box">
-        <div class="seismo-head">
-          <span style="color:var(--cyan);">WAVEFORM SEISMOGRAF</span>
-          <span style="color:var(--amber);" id="galVal">5.30 gal</span>
-        </div>
-        <canvas id="seismoCanvas"></canvas>
-        <div class="live-info" id="bmkgInfo">
-          Memuat data seismik BMKG Indonesia & Sukabumi...
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
+      <div class="grid2">
+        <div class="tbox"><div class="tl">GELOMBANG LAUT (SUKABUMI)</div><div class="tv" id="wave">Memuat...</div></div>
 
