@@ -4,255 +4,351 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JOKOSHOT SIBER MONITORING — VERSI 20 TERTINGGI</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #020813;
-      --panel: rgba(6, 22, 44, 0.94);
-      --cyan: #00f3ff;
-      --green: #00ff66;
-      --green-glow: rgba(0, 255, 102, 0.7);
-      --red: #ff2a55;
-      --amber: #ffaa00;
-      --text: #e0f7fa;
-      --dim: #7aa2b8;
+      --bg-base: #05080c;
+      --chassis: linear-gradient(145deg, #0d141d 0%, #070b10 100%);
+      --glass: rgba(12, 22, 34, 0.78);
+      --border-metal: rgba(120, 160, 190, 0.18);
+      --green: #00ff6a;
+      --green-mid: #00c853;
+      --green-dim: rgba(0, 255, 106, 0.08);
+      --green-glow: rgba(0, 255, 106, 0.65);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #64748b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Consolas', 'Segoe UI', monospace;
     }
 
     body {
-      background: radial-gradient(circle at top, #081d38 0%, #02060e 100%);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 255, 106, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
       color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
       min-height: 100vh;
-      padding-bottom: 24px;
+      padding-bottom: 28px;
     }
 
-    /* HEADER UTAMA */
+    /* HEADER RACKMOUNT HARDWARE */
     header {
-      padding: 14px 16px;
-      background: rgba(2, 10, 22, 0.98);
-      border-bottom: 2px solid var(--green);
-      box-shadow: 0 0 18px rgba(0, 255, 102, 0.25);
+      background: linear-gradient(180deg, #111923 0%, #090e14 100%);
+      border-bottom: 1px solid rgba(0, 255, 106, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
     }
 
-    .header-top {
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .title-wrap {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .dot {
-      width: 12px;
-      height: 12px;
+    .power-led {
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px var(--green);
+      background: radial-gradient(circle at 35% 35%, #b9ffda, var(--green) 60%, #00662a);
+      box-shadow: 0 0 12px var(--green), 0 0 24px var(--green-glow);
+      animation: pulseLed 1.6s infinite ease-in-out;
       flex-shrink: 0;
-      animation: blink 1.2s infinite;
     }
 
-    .dot.off {
-      background: var(--red);
+    .power-led.off {
+      background: radial-gradient(circle at 35% 35%, #ffb3b3, var(--red) 60%, #7f1d1d);
       box-shadow: 0 0 12px var(--red);
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    @keyframes pulseLed {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.92); opacity: 0.65; }
     }
 
     h1 {
+      font-family: 'Orbitron', sans-serif;
       font-size: 1.05rem;
-      color: var(--cyan);
       letter-spacing: 1.5px;
-      line-height: 1.3;
+      color: #f8fafc;
+      text-shadow: 0 0 14px rgba(0, 255, 106, 0.3);
     }
 
-    .badge {
-      background: var(--green);
-      color: #000;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-weight: bold;
+    .sub-brand {
       font-size: 0.68rem;
-      text-align: center;
-      flex-shrink: 0;
+      color: var(--green);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
     }
 
-    .status-line {
-      font-size: 0.74rem;
-      color: var(--dim);
-      line-height: 1.5;
+    .ver-plate {
+      background: linear-gradient(135deg, rgba(0, 255, 106, 0.16), rgba(0, 200, 83, 0.05));
+      border: 1px solid rgba(0, 255, 106, 0.5);
+      color: var(--green);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
-    /* LAYOUT UTAMA RESPONSIF */
+    .telemetry-strip {
+      max-width: 1220px;
+      margin: 10px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .telemetry-strip strong {
+      color: var(--text);
+    }
+
+    /* CONTAINER GRID */
     .container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
     @media (min-width: 1024px) {
       .container {
         grid-template-columns: 1fr 1fr;
       }
-      .full-span {
+      .span-2 {
         grid-column: 1 / -1;
       }
     }
 
-    .panel {
-      background: var(--panel);
-      border: 1px solid rgba(0, 255, 102, 0.35);
-      border-radius: 10px;
-      padding: 14px;
+    /* PANEL HARDWARE REALISTIS */
+    .hw-panel {
+      background: var(--chassis);
+      border: 1px solid var(--border-metal);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      gap: 14px;
     }
 
-    .p-title {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--green);
-      border-bottom: 1px solid rgba(0, 255, 102, 0.25);
-      padding-bottom: 8px;
+    /* Baut Sudut Hardware */
+    .hw-panel::before, .hw-panel::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      top: 10px;
+    }
+    .hw-panel::before { left: 10px; }
+    .hw-panel::after { right: 10px; }
+
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      padding: 0 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.8px;
     }
 
-    .btn {
-      background: rgba(0, 255, 102, 0.1);
-      border: 1px solid var(--green);
+    .panel-head span.tag {
       color: var(--green);
-      padding: 5px 10px;
-      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-hw {
+      background: linear-gradient(180deg, #162231 0%, #0c131c 100%);
+      border: 1px solid rgba(0, 255, 106, 0.45);
+      color: var(--green);
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.72rem;
-      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      transition: all 0.18s;
     }
 
-    .btn:hover, .btn:active {
+    .btn-hw:hover, .btn-hw:active {
       background: var(--green);
-      color: #000;
+      color: #03070c;
+      box-shadow: 0 0 14px var(--green-glow);
     }
 
-    /* INDIKATOR PANJANG MENYALA BERGERAK (RUNNING LED BAR) */
-    .long-bar-wrap {
-      background: #010711;
-      border: 1px solid rgba(0, 255, 102, 0.4);
-      border-radius: 6px;
-      padding: 8px;
+    /* TABUNG INDIKATOR PANJANG LED MENYALA BERGERAK */
+    .optical-housing {
+      background: #03060a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.9);
     }
 
-    .bar-header {
+    .housing-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
-      color: var(--cyan);
-      margin-bottom: 6px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    .led-strip {
+    .led-rail {
       display: grid;
-      grid-template-columns: repeat(24, 1fr);
+      grid-template-columns: repeat(32, 1fr);
       gap: 3px;
-      height: 18px;
+      height: 20px;
+      padding: 3px;
+      background: #010305;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
-    .led-cell {
-      background: rgba(0, 255, 102, 0.1);
+    .led-node {
       border-radius: 2px;
-      transition: background 0.08s, box-shadow 0.08s;
+      background: rgba(0, 255, 106, 0.06);
+      border: 1px solid rgba(0, 255, 106, 0.08);
+      transition: background 0.06s ease, box-shadow 0.06s ease;
     }
 
-    .led-cell.active {
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green-glow), 0 0 18px var(--green);
+    .led-node.core {
+      background: linear-gradient(180deg, #ccffe0 0%, var(--green) 55%, #009940 100%);
+      border-color: #b3ffd1;
+      box-shadow: 0 0 10px var(--green), 0 0 20px var(--green-glow);
     }
 
-    .led-cell.trail {
-      background: rgba(0, 255, 102, 0.45);
-      box-shadow: 0 0 6px rgba(0, 255, 102, 0.4);
+    .led-node.glow1 {
+      background: rgba(0, 255, 106, 0.55);
+      box-shadow: 0 0 8px rgba(0, 255, 106, 0.5);
     }
 
-    /* SPEKTRUM LAMPU HIJAU MATRIX */
-    .spectrum-box {
-      background: #010711;
-      border: 1px solid rgba(0, 255, 102, 0.4);
-      border-radius: 6px;
+    .led-node.glow2 {
+      background: rgba(0, 255, 106, 0.22);
+    }
+
+    /* LAYAR KACA SPEKTRUM LAMPU HIJAU */
+    .crt-screen {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #06140e 0%, #020508 100%);
+      border: 1px solid #1e293b;
+      border-radius: 8px;
       padding: 10px;
+      overflow: hidden;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Efek garis scanline layar monitor realistis */
+    .crt-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
     }
 
     canvas#greenSpectrum {
       width: 100%;
-      height: 150px;
+      height: 165px;
       display: block;
     }
 
-    /* METRIK & DAFTAR GEMPA */
-    .m-grid {
+    /* KARTU METRIK DIGITAL */
+    .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .m-box {
-      background: rgba(0, 25, 45, 0.75);
-      border: 1px solid rgba(0, 243, 255, 0.25);
-      padding: 10px;
+    .stat-card {
+      background: rgba(5, 10, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--green);
       border-radius: 6px;
+      padding: 10px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
-    .m-lbl {
-      font-size: 0.68rem;
-      color: var(--dim);
+    .stat-card.warn { border-left-color: var(--amber); }
+
+    .stat-k {
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.4px;
     }
 
-    .m-val {
-      font-size: 0.9rem;
-      font-weight: bold;
+    .stat-v {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--green);
-      margin-top: 3px;
+      margin-top: 4px;
       word-break: break-word;
     }
 
-    .feed {
-      max-height: 260px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .stat-sub {
+      font-size: 0.67rem;
+      color: #94a3b8;
+      margin-top: 2px;
     }
 
-    .card {
-      background: rgba(0, 20, 40, 0.8);
-      border-left: 3px solid var(--amber);
-      padding: 8px;
-      font-size: 0.75rem;
-      border-radius: 4px;
+    /* TABEL NODE JARINGAN */
+    .table-wrap {
+      background: #04080d;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      overflow-x: auto;
     }
-
-    .card.indo { border-left-color: var(--green); }
-    .card.high { border-left-color: var(--red); background: rgba(60, 10, 20, 0.5); }
 
     table {
       width: 100%;
@@ -260,122 +356,42 @@
       font-size: 0.72rem;
     }
 
-    th, td {
-      padding: 6px 4px;
-      border-bottom: 1px solid rgba(0, 255, 102, 0.15);
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px;
       text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    th { color: var(--cyan); }
-
-    .admin-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    input, select {
-      background: #020c1b;
-      border: 1px solid rgba(0, 255, 102, 0.4);
-      color: #fff;
+    td {
       padding: 7px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text);
     }
-  </style>
-</head>
-<body>
 
-  <header>
-    <div class="header-top">
-      <div class="title-wrap">
-        <div id="net-dot" class="dot"></div>
-        <h1>JOKOSHOT SIBER MONITORING</h1>
-      </div>
-      <span class="badge">VERSI 20<br>TERTINGGI</span>
-    </div>
-    <div class="status-line">
-      STATUS: <strong id="net-st" style="color:var(--green)">ONLINE AUTO-SYNC</strong> |
-      TARGET: <strong>INDONESIA • KOTA SUKABUMI</strong> |
-      <span id="clock">00:00:00 WIB</span>
-    </div>
-  </header>
+    /* FEED GEMPA */
+    .quake-feed {
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 4px;
+    }
 
-  <div class="container">
+    .q-item {
+      background: rgba(6, 12, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+    }
 
-    <!-- PANEL UTAMA: INDIKATOR SPEKTRUM LAMPU HIJAU & INDIKATOR PANJANG BERGERAK -->
-    <div class="panel full-span">
-      <div class="p-title">
-        <span>🟢 INDIKATOR SPEKTRUM LAMPU HIJAU & SINYAL AKTIF</span>
-        <span id="signal-hz" style="font-size:0.72rem; color:var(--cyan)">SCANNING 60 FPS</span>
-      </div>
+    .q-item.bmkg { border-left-color: var(--green); }
+    .q-item.severe { border-left-color: var(--red); background: rgba(45, 10, 15, 0.45); }
 
-      <!-- 1. Indikator Panjang Menyala Bergerak (Running LED Scanner) -->
-      <div class="long-bar-wrap">
-        <div class="bar-header">
-          <span>INDIKATOR PANJANG SINYAL BERGERAK (OPTICAL PULSE)</span>
-          <span id="pulse-status" style="color:var(--green)">AKTIF • NORMAL</span>
-        </div>
-        <div class="led-strip" id="ledStrip"></div>
-      </div>
-
-      <!-- 2. Spektrum Lampu Hijau Matrix -->
-      <div class="spectrum-box">
-        <div class="bar-header">
-          <span>SPEKTRUM LAMPU HIJAU REAL-TIME (2.4GHz / 5GHz / TELEMETRI)</span>
-          <span id="dbm-live" style="color:var(--green)">-38 dBm</span>
-        </div>
-        <canvas id="greenSpectrum"></canvas>
-      </div>
-    </div>
-
-    <!-- PANEL KIRI: TELEMETRI JARINGAN, SPEEDTEST & ADMIN WIFI -->
-    <div class="panel">
-      <div class="p-title">
-        <span>📡 TELEMETRI JARINGAN & SERVER</span>
-        <button class="btn" onclick="runNetworkTest()">⚡ TES SPEED</button>
-      </div>
-
-      <div class="m-grid">
-        <div class="m-box">
-          <div class="m-lbl">IP PUBLIK / SERVER</div>
-          <div class="m-val" id="pub-ip">Mendeteksi...</div>
-        </div>
-        <div class="m-box">
-          <div class="m-lbl">PING / LATENSI DNS</div>
-          <div class="m-val" id="ping-val">-- ms</div>
-        </div>
-        <div class="m-box">
-          <div class="m-lbl">KECEPATAN UNDUH (LIVE)</div>
-          <div class="m-val" id="speed-val">-- Mbps</div>
-        </div>
-        <div class="m-box">
-          <div class="m-lbl">GATEWAY / MAC NODE</div>
-          <div class="m-val">192.168.1.1 / A4:2B:8C</div>
-        </div>
-      </div>
-
-      <div class="p-title">
-        <span>💻 PERANGKAT TERDETEKSI</span>
-        <span style="font-size:0.7rem; color:var(--green)">4 NODE AKTIF</span>
-      </div>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead><tr><th>PERANGKAT</th><th>IP / MAC</th><th>SINYAL</th></tr></thead>
-          <tbody>
-            <tr><td>Gateway-Router-Utama</td><td>192.168.1.1<br><span style="color:#7aa2b8">A4:2B:8C:11:09:FE</span></td><td style="color:var(--green)">-36 dBm</td></tr>
-            <tr><td>JOKOSHOT-Workstation</td><td>192.168.1.10<br><span style="color:#7aa2b8">D8:9E:F3:44:21:A0</span></td><td style="color:var(--green)">-41 dBm</td></tr>
-            <tr><td>Node-Sukabumi-Mobile</td><td>192.168.1.15<br><span style="color:#7aa2b8">7C:11:CB:89:30:12</span></td><td style="color:var(--green)">-54 dBm</td></tr>
-            <tr><td>Sensor-Siber-Unit</td><td>192.168.1.24<br><span style="color:#7aa2b8">30:AE:A4:77:51:8B</span></td><td style="color:var(--amber)">-63 dBm</td></tr>
-          </tbody>
-        </table>
-      <div class="p-title"><span>⚙️ PENGATURAN ADMIN WIFI</span></div>
-      <div class="admin-row">
-        <input type="text" id="ssid-cfg" value="JOKOSHOT_SIBER_5G" placeholder="Nama SSID WiFi" />
-        <select style="width:115px;">
-          <option>CH: AUTO</option>
-          <option>CH 1 (2.4G)</option>
-          <option>CH 36 (5G)</option>
-        </select>
-      </div>
+    .mag-pill {
 
