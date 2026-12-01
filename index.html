@@ -164,6 +164,13 @@
   </div>
 
   <script>
+    // Hapus otomatis Service Worker lama yang nyangkut di cache HP
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        for (let r of regs) r.unregister();
+      });
+    }
+
     function tick() {
       document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
     }
@@ -187,11 +194,4 @@
       const y = R * Math.cos(phi);
       const z = R * Math.sin(phi) * Math.sin(th);
       return {
-        x: cx + x,
-        y: cy - (y * Math.cos(rotX) - z * Math.sin(rotX)),
-        z: y * Math.sin(rotX) + z * Math.cos(rotX)
-      };
-    }
-
-    const polys = [
 
