@@ -79,16 +79,16 @@
 </div>
 
 <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister()));
+  function updateJam() {
+    const d = new Date();
+    document.getElementById('clk').textContent = d.toTimeString().split(' ').at(0) + ' WIB';
   }
+  updateJam();
+  setInterval(updateJam, 1000);
 
-  setInterval(() => {
-    document.getElementById('clk').textContent = new Date().toLocaleTimeString('id-ID', {hour12:false}) + ' WIB';
-  }, 1000);
-
-  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  let rot = -1.9, swp = 0, mode = 'iss', iLat = 0, iLon = 0;
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let rot = -1.9, swp = 0, mode = 'iss', iLat = -2.5, iLon = 115.0;
 
   function setM(m, b) {
     mode = m;
@@ -98,61 +98,96 @@
   }
 
   function proj(la, lo, R, cx, cy) {
-    const p = (90 - la) * 0.01745, t = (lo + 180) * 0.01745 + rot;
-    return { x: cx - R * Math.sin(p) * Math.cos(t), y: cy - R * Math.cos(p), z: R * Math.sin(p) * Math.sin(t) };
+    const p = (90 - la) * 0.01745;
+    const t = (lo + 180) * 0.01745 + rot;
+    return {
+      x: cx - R * Math.sin(p) * Math.cos(t),
+      y: cy - R * Math.cos(p),
+      z: R * Math.sin(p) * Math.sin(t)
+    };
   }
 
-  const maps = [
-    [{la:-5.5,lo:95},{la:-6.2,lo:107},{la:-8.5,lo:122}],
-    [{la:1.5,lo:109},{la:-3.5,lo:114}],
-    [{la:1.4,lo:125},{la:-5,lo:119}],
-    [{la:-1,lo:131},{la:-8.5,lo:140}],
-    [{la:1.3,lo:103.8},{la:22.3,lo:114.1},{la:35.6,lo:139.7}],
-    [{la:-12,lo:131},{la:-33.8,lo:151},{la:-32,lo:115}],
-    [{la:51.5,lo:0},{la:30,lo:31.2},{la:1.3,lo:103.8}],
-    [{la:40.7,lo:-74},{la:19,lo:-99},{la:-23,lo:-46}]
+  // Koordinat peta disimpan dalam format teks aman anti-potong clipboard
+  const mapStrings = [
+    "-5.5,95|-6.2,107|-8.5,122",
+    "1.5,109|-3.5,114",
+    "1.4,125|-5,119",
+    "-1,131|-8.5,140",
+    "1.3,103.8|22.3,114.1|35.6,139.7",
+    "-12,131|-33.8,151|-32,115",
+    "51.5,0|30,31.2|1.3,103.8",
+    "40.7,-74|19,-99|-23,-46"
   ];
 
   function draw() {
     requestAnimationFrame(draw);
-    cv.width = cv.clientWidth || 320; cv.height = 300;
-    const w = cv.width, h = cv.height, cx = w/2, cy = h/2 + 10, R = 105;
+    cv.width = cv.clientWidth || 320;
+    cv.height = 300;
+    const w = cv.width, h = cv.height, cx = w / 2, cy = h / 2 + 10, R = 105;
     ctx.clearRect(0, 0, w, h);
-    rot -= 0.007; swp = (swp + 0.04) % 6.283;
+
+    rot -= 0.007;
+    swp = (swp + 0.04) % 6.283;
     document.getElementById('deg').textContent = Math.floor(swp * 57.3) + '°';
 
-    ctx.strokeStyle = '#22d3ee55'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+    // Lingkaran Bumi
+    ctx.strokeStyle = '#22d3ee55';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, 6.283);
+    ctx.stroke();
 
+    // Garis Bujur
     for (let lo = -180; lo < 180; lo += 30) {
       ctx.beginPath();
       for (let la = -90; la <= 90; la += 15) {
         const p = proj(la, lo, R, cx, cy);
-        if (p.z > 0) la === -90 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+        if (p.z > 0) {
+          if (la === -90) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
       }
-      ctx.strokeStyle = '#22d3ee22'; ctx.stroke();
+      ctx.strokeStyle = '#22d3ee22';
+      ctx.stroke();
     }
 
-    ctx.strokeStyle = mode === 'cable' ? '#00ff88' : '#38bdf8'; ctx.lineWidth = 1.8;
-    maps.forEach(m => {
+    // Garis Peta & Kabel
+    ctx.strokeStyle = mode === 'cable' ? '#00ff88' : '#38bdf8';
+    ctx.lineWidth = 1.8;
+    mapStrings.forEach(str => {
+      const pts = str.split('|');
       ctx.beginPath();
-      m.forEach((pt, idx) => {
-        const p = proj(pt.la, pt.lo, R, cx, cy);
-        if (p.z > -15) idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      let started = false;
+      pts.forEach(pair => {
+        const c = pair.split(',');
+        const p = proj(parseFloat(c.at(0)), parseFloat(c.at(1)), R, cx, cy);
+        if (p.z > -15) {
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+          else ctx.lineTo(p.x, p.y);
+        }
       });
       ctx.stroke();
     });
 
+    // Titik Satelit ISS
     if (mode === 'iss') {
       const ip = proj(iLat, iLon, R + 12, cx, cy);
       if (ip.z > -20) {
-        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ip.x, ip.y, 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(ip.x, ip.y, 5, 0, 6.283);
+        ctx.fill();
         ctx.fillText('ISS LIVE', ip.x + 7, ip.y + 3);
       }
     }
 
-    ctx.strokeStyle = '#00ff88'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(swp)*(R+22), cy + Math.sin(swp)*(R+22)); ctx.stroke();
+    // Jarum Sonar Hijau 360 Derajat
+    ctx.strokeStyle = '#00ff88';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(swp) * (R + 22), cy + Math.sin(swp) * (R + 22));
+    ctx.stroke();
   }
   draw();
 
@@ -162,10 +197,10 @@
       const d = await res.json();
       iLat = parseFloat(d.latitude);
       iLon = parseFloat(d.longitude);
-      const txt = `${iLat.toFixed(3)}°, ${iLon.toFixed(3)}° (LIVE)`;
+      const txt = iLat.toFixed(3) + '°, ' + iLon.toFixed(3) + '° (LIVE)';
       document.getElementById('hIss').textContent = txt;
       document.getElementById('cIss').textContent = txt;
-      document.getElementById('vIss').textContent = `${Math.round(d.velocity).toLocaleString('id-ID')} km/j • ${Math.round(d.altitude)} km`;
+      document.getElementById('vIss').textContent = Math.round(d.velocity) + ' km/j • ' + Math.round(d.altitude) + ' km';
     } catch (e) {
       document.getElementById('cIss').textContent = 'Menghubungkan ulang...';
     }
@@ -181,33 +216,25 @@
       const t1 = performance.now();
       const blob = await resp.blob();
       const durasi = (performance.now() - t1) / 1000 || 0.05;
-      const mbps = (((blob.size * 8) / durasi) / (1024 * 1024)).toFixed(2);
-      document.getElementById('netV').textContent = `${ping} ms • LIVE`;
-      document.getElementById('spdV').textContent = `${mbps} Mbps (ASLI)`;
+      const mbps = (((blob.size * 8) / durasi) / 1048576).toFixed(2);
+      document.getElementById('netV').textContent = ping + ' ms • LIVE';
+      document.getElementById('spdV').textContent = mbps + ' Mbps (ASLI)';
     } catch (e) {
       document.getElementById('netV').textContent = 'Sinyal Lemah';
     }
   }
 
   async function cekSrv() {
-    const list = [
-      { n: 'USGS Global Seismic (US)', u: 'https://usgs.gov' },
-      { n: 'BMKG Indonesia TEWS (ID)', u: 'https://bmkg.go.id' },
-      { n: 'WhereTheISS Satellite API', u: 'https://wheretheiss.at' }
+    const items = [
+      'USGS Global Seismic|https://usgs.gov',
+      'BMKG Indonesia TEWS|https://bmkg.go.id',
+      'WhereTheISS Satellite|https://wheretheiss.at'
     ];
     let h = '';
-    for (const s of list) {
+    for (const item of items) {
+      const parts = item.split('|');
       const t0 = performance.now();
       try {
-        await fetch(s.u + '?t=' + Date.now());
+        await fetch(parts.at(1) + '?t=' + Date.now());
         const ms = Math.round(performance.now() - t0);
-        h += `<div class="mini" style="display:flex;justify-content:space-between;"><span>${s.n} (${ms} ms)</span><span style="color:#00ff88;">● ONLINE</span></div>`;
-      } catch {
-        h += `<div class="mini" style="display:flex;justify-content:space-between;border-left-color:#ef4444;"><span>${s.n}</span><span style="color:#ef4444;">✖ DOWN</span></div>`;
-      }
-    }
-    document.getElementById('srvBox').innerHTML = h;
-  }
-
-  getISS();
 
