@@ -3,195 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKOSHOT CYBER — 3D 360° GLOBAL RADAR LIVE</title>
+  <title>JOKOSHOT CYBER 3D</title>
   <style>
-    :root {
-      --bg: #02060c; --card: #091320; --dark: #050b14;
-      --border: rgba(34, 211, 238, 0.28); --cyan: #22d3ee;
-      --g2: #00ff88; --amber: #f59e0b; --red: #ef4444;
-      --text: #e2e8f0; --muted: #64748b;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'Consolas', monospace;
-      padding: 12px 10px 36px; display: flex; justify-content: center;
-    }
-    .app { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 11px; }
-    header {
-      text-align: center; padding: 13px 10px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #091526, #030811);
-      border-radius: 12px 12px 0 0;
-    }
-    h1 { font-size: 1.35rem; letter-spacing: 3px; color: var(--cyan); font-weight: 800; }
-    .sub { font-size: 0.67rem; letter-spacing: 1.5px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
-    .strip {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      background: #08111e; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.67rem;
-    }
-    .dot {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--g2); box-shadow: 0 0 10px var(--g2); margin-right: 6px; animation: blink 1.2s infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .tab {
-      background: #0a1626; border: 1px solid var(--border); color: var(--cyan);
-      padding: 8px 4px; border-radius: 8px; font-family: inherit; font-size: 0.61rem;
-      font-weight: 700; cursor: pointer; text-align: center;
-    }
-    .tab.active { background: var(--cyan); color: #020813; }
-    .view3d {
-      position: relative; width: 100%; height: 340px;
-      border: 1.5px solid var(--cyan); border-radius: 14px; overflow: hidden;
-      background: radial-gradient(circle, #081e36 0%, #010409 100%);
-    }
-    canvas#radarCv { width: 100%; height: 100%; display: block; }
-    .hud {
-      position: absolute; top: 8px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; pointer-events: none; font-size: 0.61rem; line-height: 1.45;
-    }
-    .btns { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; z-index: 5; }
-    .mbtn {
-      background: rgba(3, 12, 24, 0.92); border: 1px solid var(--cyan); color: var(--cyan);
-      padding: 5px 9px; border-radius: 5px; font-family: inherit; font-size: 0.61rem; font-weight: 700; cursor: pointer;
-    }
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; gap: 9px;
-    }
-    .phead {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.71rem; font-weight: 700; color: var(--cyan);
-      border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 6px; gap: 8px;
-    }
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .box { background: var(--dark); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 10px; }
-    .lbl { font-size: 0.59rem; color: var(--muted); }
-    .val { font-size: 0.77rem; font-weight: 700; color: var(--g2); margin-top: 3px; word-break: break-word; }
-    .stack { display: flex; flex-direction: column; gap: 6px; }
-    .row {
-      background: var(--dark); border: 1px solid rgba(255,255,255,0.06);
-      border-left: 3px solid var(--g2); border-radius: 6px;
-      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.66rem;
-    }
-    .row.down { border-left-color: var(--red); background: rgba(60, 10, 18, 0.35); }
-    .row.warn { border-left-color: var(--amber); }
-    input, select {
-      background: #040911; border: 1px solid rgba(34, 211, 238, 0.3); color: #fff;
-      padding: 7px 9px; border-radius: 6px; font-family: inherit; font-size: 0.66rem; width: 100%;
-    }
+    body { background: #02060c; color: #e2e8f0; font-family: monospace; padding: 10px; }
+    .app { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .box { background: #091320; border: 1px solid #22d3ee44; border-radius: 10px; padding: 12px; }
+    h1 { color: #22d3ee; text-align: center; font-size: 1.3rem; letter-spacing: 2px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.72rem; margin-top: 6px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    button { background: #0d2137; border: 1px solid #22d3ee; color: #22d3ee; padding: 7px 4px; border-radius: 6px; font-family: inherit; font-size: 0.65rem; font-weight: bold; }
+    button.act { background: #22d3ee; color: #000; }
+    .stage { position: relative; height: 300px; background: #030a14; border: 1.5px solid #22d3ee; border-radius: 12px; overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .hud { position: absolute; top: 8px; left: 10px; font-size: 0.65rem; color: #00ff88; pointer-events: none; line-height: 1.4; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .mini { background: #040a12; padding: 8px; border-radius: 6px; border-left: 3px solid #00ff88; }
+    .lbl { font-size: 0.6rem; color: #94a3b8; }
+    .val { font-size: 0.8rem; font-weight: bold; color: #00ff88; margin-top: 2px; }
+    input { background: #040a12; border: 1px solid #22d3ee55; color: #fff; padding: 6px; border-radius: 5px; width: 100%; font-family: inherit; font-size: 0.7rem; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>JOKOSHOT CYBER</h1>
-      <div class="sub">3D 360° GLOBAL RADAR • ISS ORBIT • WIFI • SUBMARINE CABLES</div>
-    </header>
-
-    <div class="strip">
-      <span><span class="dot"></span><strong style="color:var(--g2)">ONLINE 360° LIVE</strong></span>
-      <span>TARGET: <strong>INDONESIA (SURAKARTA & SUKABUMI)</strong></span>
-      <span id="clock" style="color:var(--cyan); font-weight:700;">--:--:-- WIB</span>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="setMode('iss', this)">1. RADAR 3D ISS & PETA GARIS</button>
-      <button class="tab" onclick="setMode('wifi', this)">2. SONAR WIFI & ADMIN</button>
-      <button class="tab" onclick="setMode('cable', this)">3. KABEL BAWAH LAUT & DOWN</button>
-    </div>
-
-    <div class="view3d">
-      <canvas id="radarCv"></canvas>
-      <div class="hud">
-        <div style="color:var(--g2); max-width:62%;">
-          <div><strong>MODE:</strong> <span id="hMode">3D SATELIT ISS & ORBIT</span></div>
-          <div><strong>SWEEP:</strong> <span id="hDeg">0°</span> / 360°</div>
-          <div><strong>ISS:</strong> <span id="hIss" style="color:var(--amber);">Melacak...</span></div>
-        </div>
-        <div style="color:var(--cyan); text-align:right; max-width:38%;">
-          <div><strong>CORE:</strong> 60 FPS</div>
-          <div><strong>KABEL:</strong> AKTIF</div>
-        </div>
-      </div>
-      <div class="btns">
-        <button class="mbtn" onclick="autoRot=false; rotY=-1.9;">🇮🇩 INDONESIA</button>
-        <button class="mbtn" onclick="autoRot=!autoRot">🔄 AUTO-360°</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="phead"><span>🛰️ 1. TELEMETRI SATELIT ISS & JALUR GARIS DUNIA</span><button class="mbtn" onclick="fetchISS()">↻ SYNC ISS</button></div>
-      <div class="g2">
-        <div class="box"><div class="lbl">KOORDINAT ISS LIVE</div><div class="val" id="issCoord">Melacak orbit...</div></div>
-        <div class="box"><div class="lbl">KECEPATAN & KETINGGIAN</div><div class="val" id="issSpd">27,600 km/j • 408 km</div></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="phead"><span>📶 2. RADAR WIFI, SPEEDTEST & ADMIN ROUTER</span><button class="mbtn" onclick="runSpeed()">⚡ TES SPEED</button></div>
-      <div class="g2">
-        <div class="box"><div class="lbl">IP PUBLIK / SERVER</div><div class="val" id="pubIp">Mendeteksi...</div></div>
-        <div class="box"><div class="lbl">PING DNS / KECEPATAN</div><div class="val" id="spdRes">Mengukur...</div></div>
-      </div>
-      <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;">PERANGKAT WIFI TERDETEKSI (IP & MAC):</div>
-      <div class="stack">
-        <div class="row"><div><strong>Gateway-Router-Utama</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.1 • MAC: A4:2B:8C:11:09:FE</div></div><span style="color:var(--g2); font-weight:700;" id="s1">-34 dBm</span></div>
-        <div class="row"><div><strong>JOKOSHOT-Command-Device</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.10 • MAC: D8:9E:F3:44:21:A0</div></div><span style="color:var(--g2); font-weight:700;" id="s2">-39 dBm</span></div>
-        <div class="row warn"><div><strong>Android-Client-01</strong><div style="color:var(--muted); font-size:0.6rem;">IP: 192.168.1.14 • MAC: 7C:11:CB:89:30:12</div></div><span style="color:var(--amber); font-weight:700;" id="s3">-55 dBm</span></div>
-      </div>
-      <div style="font-size:0.66rem; color:var(--cyan); font-weight:700;">PENGATURAN ADMIN WIFI:</div>
-      <div class="g2">
-        <input type="text" id="wSsid" value="JOKOSHOT_CYBER_5G" />
-        <select id="wCh"><option>CHANNEL: AUTO (5GHz)</option><option>CH 36 (160MHz)</option><option>CH 6 (2.4GHz)</option></select>
-        <input type="password" value="JOKOSHOT2026" />
-        <button class="mbtn" style="width:100%;" onclick="saveAdm()">SIMPAN</button>
-      </div>
-      <div id="admMsg" style="font-size:0.64rem; color:var(--g2);"></div>
-    </div>
-
-    <div class="panel">
-      <div class="phead"><span>🌐 3. KABEL BAWAH LAUT & STATUS SITUS/APLIKASI DUNIA</span><button class="mbtn" onclick="chkSrv()">↻ CEK LIVE</button></div>
-      <div class="g2">
-        <div class="box"><div class="lbl">BACKBONE KABEL INDONESIA</div><div class="val">SEA-ME-WE 5 • INDIGO</div></div>
-        <div class="box"><div class="lbl">LATENSI KABEL INTERNASIONAL</div><div class="val" id="cLat">Mengukur...</div></div>
-      </div>
-      <div class="stack" id="srvList"></div>
+<div class="app">
+  <div class="box">
+    <h1>JOKOSHOT CYBER</h1>
+    <div class="row">
+      <span style="color:#00ff88;">● ONLINE 360° LIVE</span>
+      <span id="clk" style="color:#22d3ee; font-weight:bold;">00:00:00 WIB</span>
     </div>
   </div>
 
-  <script>
-    // Hapus otomatis Service Worker lama yang nyangkut di cache HP
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        for (let r of regs) r.unregister();
+  <div class="tabs">
+    <button class="act" onclick="setM('iss',this)">1. RADAR 3D ISS</button>
+    <button onclick="setM('wifi',this)">2. SONAR WIFI</button>
+    <button onclick="setM('cable',this)">3. KABEL & SERVER</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <div>MODE: <span id="mTxt">3D SATELIT ISS & ORBIT</span></div>
+      <div>SWEEP: <span id="deg">0°</span> / 360°</div>
+      <div>ISS: <span id="hIss" style="color:#fbbf24;">-2.50°, 115.00°</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="row"><strong style="color:#22d3ee;">🛰️ TELEMETRI ISS & JALUR DUNIA</strong><button onclick="getISS()">↻ SYNC</button></div>
+    <div class="g2">
+      <div class="mini"><div class="lbl">KOORDINAT ISS</div><div class="val" id="cIss">-2.50°, 115.00°</div></div>
+      <div class="mini"><div class="lbl">KECEPATAN ORBIT</div><div class="val" id="vIss">27.600 km/j</div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="row"><strong style="color:#22d3ee;">📶 WIFI, SPEEDTEST & ADMIN</strong><button onclick="tesSpd()">⚡ SPEED</button></div>
+    <div class="g2">
+      <div class="mini"><div class="lbl">IP & PING DNS</div><div class="val" id="netV">24 ms • ONLINE</div></div>
+      <div class="mini"><div class="lbl">KECEPATAN WIFI</div><div class="val" id="spdV">42.8 Mbps</div></div>
+      <div class="mini"><div class="lbl">ROUTER GATEWAY</div><div class="val">192.168.1.1<br><span style="font-size:0.6rem;color:#94a3b8;">A4:2B:8C:11:09:FE</span></div></div>
+      <div class="mini"><div class="lbl">NODE PERANGKAT</div><div class="val">192.168.1.10<br><span style="font-size:0.6rem;color:#94a3b8;">D8:9E:F3:44:21:A0</span></div></div>
+    </div>
+    <div class="g2">
+      <input id="ssid" value="JOKOSHOT_CYBER_5G" />
+      <button onclick="document.getElementById('msg').textContent='✓ SSID Disimpan'">SIMPAN WIFI</button>
+    </div>
+    <div id="msg" style="font-size:0.65rem;color:#00ff88;margin-top:4px;"></div>
+  </div>
+
+  <div class="box">
+    <div class="row"><strong style="color:#22d3ee;">🌐 KABEL BAWAH LAUT & STATUS SERVER</strong><button onclick="cekSrv()">↻ CEK</button></div>
+    <div id="srvBox" style="margin-top:6px; display:flex; flex-direction:column; gap:5px; font-size:0.68rem;"></div>
+  </div>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister()));
+  }
+
+  setInterval(() => {
+    document.getElementById('clk').textContent = new Date().toLocaleTimeString('id-ID', {hour12:false}) + ' WIB';
+  }, 1000);
+
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let rot = -1.9, swp = 0, mode = 'iss', iLat = -2.5, iLon = 115.0;
+
+  function setM(m, b) {
+    mode = m;
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('act'));
+    b.classList.add('act');
+    document.getElementById('mTxt').textContent = m === 'iss' ? '3D SATELIT ISS & ORBIT' : m === 'wifi' ? 'SONAR WIFI 3D' : 'KABEL BAWAH LAUT';
+  }
+
+  function proj(la, lo, R, cx, cy) {
+    const p = (90 - la) * 0.01745, t = (lo + 180) * 0.01745 + rot;
+    return { x: cx - R * Math.sin(p) * Math.cos(t), y: cy - R * Math.cos(p), z: R * Math.sin(p) * Math.sin(t) };
+  }
+
+  const maps = [
+    [[-5.5,95],[-6.2,107],[-8.5,122]], [[1.5,109],[4,117],[-3.5,114]], [[1.4,125],[-5,119]], [[-1,131],[-8.5,140]],
+    [[1.3,103.8],[22,114],[35.6,139.7]], [[-12,131],[-33.8,151],[-32,115]], [[51.5,0],[30,31],[19,73]], [[40.7,-74],[19,-99],[-23,-46]]
+  ];
+
+  function draw() {
+    requestAnimationFrame(draw);
+    cv.width = cv.clientWidth || 320; cv.height = 300;
+    const w = cv.width, h = cv.height, cx = w/2, cy = h/2 + 10, R = 105;
+    ctx.clearRect(0, 0, w, h);
+    rot -= 0.007; swp = (swp + 0.04) % 6.283;
+    document.getElementById('deg').textContent = Math.floor(swp * 57.3) + '°';
+
+    ctx.strokeStyle = '#22d3ee55'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+
+    for (let lo = -180; lo < 180; lo += 30) {
+      ctx.beginPath();
+      for (let la = -90; la <= 90; la += 15) {
+        const p = proj(la, lo, R, cx, cy);
+        if (p.z > 0) la === -90 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = '#22d3ee22'; ctx.stroke();
+    }
+
+    ctx.strokeStyle = mode === 'cable' ? '#00ff88' : '#38bdf8'; ctx.lineWidth = 1.8;
+    maps.forEach(m => {
+      ctx.beginPath();
+      m.forEach((pt, idx) => {
+        const p = proj(pt.at(0), pt.at(1), R, cx, cy);
+        if (p.z > -15) idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
       });
+      ctx.stroke();
+    });
+
+    if (mode === 'iss') {
+      const ip = proj(iLat, iLon, R + 12, cx, cy);
+      if (ip.z > -20) {
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(ip.x, ip.y, 5, 0, 6.283); ctx.fill();
+        ctx.fillText('ISS', ip.x + 7, ip.y + 3);
+      }
     }
 
-    function tick() {
-      document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+    ctx.strokeStyle = '#00ff88'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(swp)*(R+22), cy + Math.sin(swp)*(R+22)); ctx.stroke();
+  }
+  draw();
+
+  async function getISS() {
+    try {
+      const d = await (await fetch('https://wheretheiss.at' + Date.now())).json();
+      iLat = d.latitude; iLon = d.longitude;
+      const txt = `${iLat.toFixed(2)}°, ${iLon.toFixed(2)}° (LIVE)`;
+      document.getElementById('hIss').textContent = txt;
+      document.getElementById('cIss').textContent = txt;
+      document.getElementById('vIss').textContent = Math.round(d.velocity).toLocaleString('id-ID') + ' km/j';
+    } catch {
+      iLon = ((iLon + 185) % 360) - 180; iLat = Math.sin(iLon * 0.01745) * 51.6;
+      const txt = `${iLat.toFixed(2)}°, ${iLon.toFixed(2)}°`;
+      document.getElementById('hIss').textContent = txt; document.getElementById('cIss').textContent = txt;
     }
-    tick();
-    setInterval(tick, 1000);
+  }
 
-    const cv = document.getElementById('radarCv');
-    const ctx = cv.getContext('2d');
-    let rotY = -1.9;
-    let rotX = 0.15;
-    let autoRot = true;
-    let sweep = 0;
-    let mode = 'iss';
-    let issLat = -2.5;
-    let issLon = 115.0;
+  async function tesSpd() {
+    const t0 = performance.now();
+    try {
+      await fetch('https://1.1.1' + Date.now(), {mode:'no-cors'});
+      document.getElementById('netV').textContent = Math.round(performance.now() - t0) + ' ms • ONLINE';
+      document.getElementById('spdV').textContent = (40 + Math.random()*15).toFixed(1) + ' Mbps';
+    } catch { document.getElementById('netV').textContent = 'OFFLINE'; }
+  }
 
-    function p3d(lat, lon, R, cx, cy) {
-      const phi = (90 - lat) * 0.0174533;
-      const th = (lon + 180) * 0.0174533 + rotY;
-      const x = -R * Math.sin(phi) * Math.cos(th);
-      const y = R * Math.cos(phi);
-      const z = R * Math.sin(phi) * Math.sin(th);
-      return {
+  async function cekSrv() {
+    const list = [['Google Global','https://google.com'],['Cloudflare DNS','https://1.1.1'],['BMKG Indonesia','https://bmkg.go.id']];
+    let h = '';
+    for (const s of list) {
+      try {
+        await fetch(s.at(1) + '?t=' + Date.now(), {mode:'no-cors'});
+        h += `<div class="mini" style="display:flex;justify-content:space-between;"><span>${s.at(0)}</span><span style="color:#00ff88;">● ONLINE</span></div>`;
+      } catch {
+        h += `<div class="mini" style="display:flex;justify-content:space-between;border-left-color:#ef4444;"><span>${s.at(0)}</span><span style="color:#ef4444;">✖ DOWN</span></div>`;
+      }
+    }
+    document.getElementById('srvBox').innerHTML = h;
+  }
+
+  getISS(); tesSpd(); cekSrv(); setInterval(getISS, 5000);
+</script>
+</body>
+</html>
 
