@@ -2,8 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKOSHOT CYBER — QUANTUM AI v30 COMMAND CENTER</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03070c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>JOKOSHOT CYBER — OMEGA NEXUS v40</title>
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiSk9LT1NIT1QgQ1lCRVIgdjQwIiwic2hvcnRfbmFtZSI6IkpPS09TSE9UIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwMzA3MGMiLCJ0aGVtZV9jb2xvciI6IiMyMmQzZWUifQ==" />
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -15,14 +19,14 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace;
-      padding: 14px 12px 32px; display: flex; justify-content: center; transition: 0.3s;
+      padding: 14px 12px 36px; display: flex; justify-content: center; transition: 0.3s;
     }
     body.lockdown { --cyan: #f87171; --border: rgba(239, 68, 68, 0.45); background: #0d0406; }
     .app { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 11px; }
     header { text-align: center; padding: 12px 8px 14px; border-bottom: 1px solid var(--border); }
     h1 { font-family: 'Orbitron', sans-serif; font-size: 1.45rem; letter-spacing: 3px; color: var(--cyan); }
     .sub { font-size: 0.72rem; letter-spacing: 2px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
-    .tag { font-size: 0.62rem; color: var(--g2); margin-top: 4px; }
+    .tag { font-size: 0.61rem; color: var(--g2); margin-top: 4px; }
     .top-bar { display: grid; grid-template-columns: 1fr auto; gap: 9px; align-items: center; }
     .eq-box {
       background: #09121c; border: 1px solid var(--border); border-radius: 10px;
@@ -41,13 +45,18 @@
     .pill.off { color: var(--red); border-color: rgba(239,68,68,0.4); }
     .pill.off .dot { background: var(--red); box-shadow: 0 0 10px var(--red); }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .lock-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #0a121d; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; gap: 8px;
+    .ctrl-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      background: #0a121d; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; gap: 6px;
     }
+    .btn-act {
+      background: rgba(34,211,238,0.12); border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 6px 10px; border-radius: 6px; font-family: inherit; font-size: 0.64rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-act.on { background: var(--g2); color: #02060a; border-color: var(--g2); }
     .btn-lock {
       background: rgba(239,68,68,0.16); border: 1px solid var(--red); color: #fca5a5;
-      padding: 6px 11px; border-radius: 6px; font-family: inherit; font-size: 0.66rem; font-weight: 700; cursor: pointer;
+      padding: 6px 10px; border-radius: 6px; font-family: inherit; font-size: 0.64rem; font-weight: 700; cursor: pointer;
     }
     .btn-lock.active { background: var(--red); color: #fff; box-shadow: 0 0 14px rgba(239,68,68,0.6); }
     .m-card {
@@ -72,12 +81,12 @@
     }
     .head {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.72rem; font-weight: 700; color: var(--cyan);
+      font-size: 0.71rem; font-weight: 700; color: var(--cyan);
       border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 6px; gap: 6px;
     }
     .btn {
       background: #0f1f30; border: 1px solid rgba(34,211,238,0.45); color: var(--cyan);
-      padding: 4px 9px; border-radius: 5px; font-family: inherit; font-size: 0.64rem; font-weight: 700; cursor: pointer;
+      padding: 4px 9px; border-radius: 5px; font-family: inherit; font-size: 0.63rem; font-weight: 700; cursor: pointer;
     }
     .btn.active, .btn:hover { background: var(--cyan); color: #03080f; }
     .btn-s {
@@ -89,37 +98,37 @@
       position: relative; background: radial-gradient(circle, #0a1e32 0%, #040a12 100%);
       border: 1px solid rgba(0,255,136,0.3); border-radius: 9px; overflow: hidden;
     }
-    canvas#radarCv { width: 100%; height: 195px; display: block; }
+    canvas#radarCv { width: 100%; height: 190px; display: block; }
     .hud {
       position: absolute; top: 7px; left: 9px; right: 9px;
-      display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--g2); pointer-events: none;
+      display: flex; justify-content: space-between; font-size: 0.59rem; color: var(--g2); pointer-events: none;
     }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .tbox { background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 7px 9px; }
-    .tl { font-size: 0.6rem; color: var(--muted); }
-    .tv { font-size: 0.78rem; font-weight: 700; color: var(--g2); margin-top: 2px; word-break: break-word; }
+    .tl { font-size: 0.59rem; color: var(--muted); }
+    .tv { font-size: 0.77rem; font-weight: 700; color: var(--g2); margin-top: 2px; word-break: break-word; }
     .ch-box { background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-radius: 7px; padding: 8px; }
-    canvas#wifiCv { width: 100%; height: 74px; display: block; margin-top: 5px; }
+    canvas#wifiCv { width: 100%; height: 72px; display: block; margin-top: 5px; }
     .col { display: flex; flex-direction: column; gap: 6px; }
     .nrow {
       background: #0b1522; border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--green);
-      border-radius: 6px; padding: 7px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.67rem; gap: 6px;
+      border-radius: 6px; padding: 7px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.66rem; gap: 6px;
     }
     .nrow.blk { border-left-color: var(--red); opacity: 0.55; }
     .nrow.pri { border-left-color: var(--cyan); }
     .nrow.wrn { border-left-color: var(--amber); }
     input, select {
       background: #050b12; border: 1px solid rgba(56,189,248,0.25); color: #f8fafc;
-      padding: 6px 8px; border-radius: 5px; font-family: inherit; font-size: 0.67rem; width: 100%;
+      padding: 6px 8px; border-radius: 5px; font-family: inherit; font-size: 0.66rem; width: 100%;
     }
     canvas#seisCv { width: 100%; height: 48px; display: block; background: #050b12; border-radius: 5px; margin-top: 5px; }
-    .qfeed { max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
-    .qcard { background: #0b1522; border-left: 3px solid var(--amber); padding: 6px 8px; border-radius: 4px; font-size: 0.66rem; }
+    .qfeed { max-height: 135px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+    .qcard { background: #0b1522; border-left: 3px solid var(--amber); padding: 6px 8px; border-radius: 4px; font-size: 0.65rem; }
     .qcard.bmkg { border-left-color: var(--g2); }
     .qcard.high { border-left-color: var(--red); }
     .console {
       background: #04080d; border: 1px solid rgba(0,255,136,0.25); border-radius: 6px;
-      padding: 7px 8px; height: 80px; overflow-y: auto; font-size: 0.62rem; color: var(--g2); line-height: 1.45;
+      padding: 7px 8px; height: 80px; overflow-y: auto; font-size: 0.61rem; color: var(--g2); line-height: 1.45;
     }
   </style>
 </head>
@@ -128,48 +137,31 @@
     <header>
       <h1>JOKOSHOT CYBER</h1>
       <div class="sub">SIBER INDONESIA COMMAND CENTER</div>
-      <div class="tag">[ QUANTUM AI v30 • ZERO-TRUST WIFI 7 • SATELIT & SEISMIK ]</div>
+      <div class="tag">[ OMEGA NEXUS v40 • ISS ORBIT • NOAA SPACE • WIFI 7 • BMKG ]</div>
     </header>
 
+    <!-- EQUALIZER + STATUS ONLINE -->
     <div class="top-bar">
       <div class="eq-box" id="eqBox"></div>
       <div class="pill" id="onPill"><span class="dot"></span><span id="onTxt">ONLINE</span></div>
     </div>
 
-    <div class="lock-bar">
-      <div style="font-size:0.66rem;">
-        <div style="color:var(--muted);">AI THREAT SHIELD</div>
-        <div id="shSt" style="color:var(--g2); font-weight:700;">NORMAL • 0 INTRUSI</div>
-      </div>
-      <button class="btn-lock" id="lkBtn" onclick="toggleLock()">🛡️ LOCKDOWN SIBER</button>
+    <!-- KONTROL SUARA SONAR, AI VOICE BRIEFING & LOCKDOWN -->
+    <div class="ctrl-strip">
+      <button class="btn-act" id="audioBtn" onclick="toggleAudio()">🔇 SONAR AUDIO</button>
+      <button class="btn-act" onclick="voiceBriefing()">🗣️ AI LAPORAN SUARA</button>
+      <button class="btn-lock" id="lkBtn" onclick="toggleLock()">🛡️ LOCKDOWN</button>
     </div>
 
+    <!-- 4 BAR INDIKATOR UTAMA -->
     <div class="m-card">
-      <div class="m-row"><span>🖥️ SERVER INTERNET</span><span style="color:var(--cyan)" id="p1">93%</span></div>
-      <div class="track"><div class="fill c-cyan" id="b1" style="width:93%"></div></div>
+      <div class="m-row"><span>🖥️ SERVER INTERNET & CLOUD</span><span style="color:var(--cyan)" id="p1">94%</span></div>
+      <div class="track"><div class="fill c-cyan" id="b1" style="width:94%"></div></div>
     </div>
     <div class="m-card">
-      <div class="m-row"><span>📡 JARINGAN SATELIT LEO & WIFI 7</span><span style="color:var(--cyan)" id="p2">95%</span></div>
-      <div class="track"><div class="fill c-green" id="b2" style="width:95%"></div></div>
+      <div class="m-row"><span>📡 JARINGAN SATELIT ISS & WIFI 7</span><span style="color:var(--cyan)" id="p2">96%</span></div>
+      <div class="track"><div class="fill c-green" id="b2" style="width:96%"></div></div>
     </div>
     <div class="m-card">
-      <div class="m-row"><span>💻 KEAMANAN SISTEM (AI ZERO-TRUST)</span><span style="color:var(--cyan)">100%</span></div>
-      <div class="track"><div class="fill c-purp" style="width:100%"></div></div>
-    </div>
-    <div class="m-card">
-      <div class="m-row"><span>🛡️ KEAMANAN ANDROID & ENDPOINT</span><span style="color:var(--cyan)" id="p4">94%</span></div>
-      <div class="track"><div class="fill c-green" id="b4" style="width:94%"></div></div>
-    </div>
-
-    <div class="frame">
-      <div class="head">
-        <span>🛰️ RADAR SATELIT LEO • SIBER • SUKABUMI</span>
-        <span id="clk" style="color:var(--g2); font-size:0.66rem;">00:00:00 WIB</span>
-      </div>
-      <div class="radar-wrap">
-        <div class="hud"><span>SONAR: <strong id="deg">0°</strong>/360°</span><span>TARGET: <strong>SUKABUMI (-6.92°, 106.93°)</strong></span></div>
-        <canvas id="radarCv"></canvas>
-      </div>
-      <div class="grid2">
-        <div class="tbox"><div class="tl">GELOMBANG LAUT (SUKABUMI)</div><div class="tv" id="wave">Memuat...</div></div>
+      <div class="m-row"><span>💻 KEAMANAN SISTEM (QUANTUM SHIELD)</span><span style="color:var(--cyan)">100%</span></div>
 
